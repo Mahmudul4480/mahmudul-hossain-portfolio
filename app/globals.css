@@ -2115,6 +2115,15 @@ nav.wrap {
   margin-top: 1.25em;
 }
 
+.blog-prose h1 {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  color: var(--text);
+  margin-top: 0.4em;
+  margin-bottom: 0.5em;
+  line-height: 1.2;
+}
+
 .blog-prose h2 {
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: clamp(1.35rem, 2.2vw, 1.75rem);
@@ -2430,11 +2439,20 @@ nav.wrap {
   gap: 8px;
 }
 
+.blog-mdx .table-wrap {
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+
 .blog-mdx table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
   margin: 1.5em 0;
+}
+
+.blog-mdx .table-wrap table {
+  margin: 0;
 }
 
 .blog-mdx th,
