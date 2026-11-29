@@ -513,12 +513,14 @@ ft_priv:"Privacy Policy",ft_del:"Delete account"
 var BN={},L='bn',q=function(s){return document.querySelectorAll(s)};
 q('[data-t]').forEach(function(e){BN[e.dataset.t]=e.hasAttribute('data-html')?e.innerHTML:e.textContent});
 q('img[data-alt]').forEach(function(e){e.dataset.bn=e.alt});
+q('img[src*="/assets/screens/"]').forEach(function(e){e.dataset.bnsrc=e.getAttribute('src');e.addEventListener('error',function(){if(e.dataset.bnsrc&&e.getAttribute('src')!==e.dataset.bnsrc)e.setAttribute('src',e.dataset.bnsrc)})});
 var titles={bn:document.title,en:"Salah Upgrader — Upgrade your salah, step by step"};
 function apply(){
  var en=L==='en';
  document.documentElement.lang=L;document.body.classList.toggle('en',en);document.title=titles[L];
  q('[data-t]').forEach(function(e){var v=(en?EN:BN)[e.dataset.t];if(v==null)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v});
  q('img[data-alt]').forEach(function(e){e.alt=en?e.dataset.alt:e.dataset.bn});
+ q('img[data-bnsrc]').forEach(function(e){e.setAttribute('src',en?e.dataset.bnsrc.replace('/assets/screens/','/assets/screens/en/'):e.dataset.bnsrc)});
  document.getElementById('lang').innerHTML=en?'বাং / <b>EN</b>':'<b>বাং</b> / EN';
 }
 document.getElementById('lang').addEventListener('click',function(){L=L==='bn'?'en':'bn';apply();try{localStorage.setItem('su_lang',L)}catch(_){}});
