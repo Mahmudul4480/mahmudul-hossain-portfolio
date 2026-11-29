@@ -71,7 +71,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/salah-upgrader/privacy`,
-      lastModified: contentUpdated,
+      lastModified: new Date("2026-11-29"),
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${siteConfig.url}/salah-upgrader/delete-account`,
+      lastModified: new Date("2026-11-29"),
       changeFrequency: "yearly",
       priority: 0.4,
     },
