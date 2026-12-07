@@ -47,9 +47,13 @@ export default function HomeAbout() {
                 {siteConfig.nameBn}
               </span>
               ), an independent full-stack web and app developer and SaaS architect in{" "}
-              {siteConfig.location.locality}, {siteConfig.location.country}. I don&apos;t run an
-              agency, and I don&apos;t outsource — every line of code across every project above was
-              written by me.
+              {siteConfig.location.locality}, {siteConfig.location.country}. I don&apos;t run a
+              development agency, and I don&apos;t outsource — every line of code across every
+              project above was written by me. I&apos;m also the founder of{" "}
+              <a href="https://socialmediacaring.com" target="_blank" rel="noopener noreferrer">
+                Social Media Care
+              </a>
+              .
             </p>
             <p>
               That means no handoffs between a designer, a backend developer and a project manager
