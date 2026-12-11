@@ -234,40 +234,83 @@
 
 .su-frame {
   position: relative;
+  z-index: 1;
   width: min(1180px, 100%);
   margin: 0 auto;
-  padding: clamp(120px, 16vw, 190px) clamp(18px, 4vw, 56px) 36px;
-  border-left: 1.5px solid rgba(230, 184, 92, 0.55);
-  border-right: 1.5px solid rgba(230, 184, 92, 0.55);
-}
-
-.su-frame::after {
-  content: "";
-  position: absolute;
-  inset: 32% 12px 0;
-  border-left: 1px solid rgba(230, 184, 92, 0.28);
-  border-right: 1px solid rgba(230, 184, 92, 0.28);
-  pointer-events: none;
+  padding: clamp(188px, 22vw, 280px) clamp(18px, 4vw, 56px) 36px;
 }
 
 .su-frame-arch {
   position: absolute;
   top: 0;
-  left: 0;
-  width: 100%;
+  left: 50%;
+  width: min(680px, 94%);
   height: auto;
+  transform: translate(-50%, -8%);
   pointer-events: none;
 }
 
 .su-crescent {
   position: absolute;
-  top: 10px;
-  left: 50%;
-  width: 34px;
-  height: 34px;
-  transform: translateX(-50%);
+  top: -16px;
+  left: calc(50% - 15px);
+  width: 30px;
+  height: 30px;
   filter: drop-shadow(0 0 8px rgba(243, 208, 138, 0.8));
   animation: su-pulse 4s ease-in-out infinite;
+  z-index: 2;
+}
+
+.su-rosettes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.su-rosette {
+  position: absolute;
+  display: block;
+  background: url("/salah-upgrader/assets/islamic-rosette.svg") center / contain no-repeat;
+  transform-origin: center;
+  animation: su-rosette-spin 36s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.su-rosette.is-ccw {
+  animation-direction: reverse;
+}
+
+.su-rosette.is-lg {
+  width: min(560px, 58vw);
+  aspect-ratio: 1;
+  right: 2%;
+  top: 10%;
+  opacity: 0.55;
+  animation-duration: 42s;
+}
+
+.su-rosette.is-a {
+  width: min(210px, 28vw);
+  aspect-ratio: 1;
+  left: 1%;
+  top: 16%;
+  opacity: 0.78;
+  animation-duration: 28s;
+}
+
+.su-rosette.is-b {
+  width: min(160px, 22vw);
+  aspect-ratio: 1;
+  left: 24%;
+  bottom: 6%;
+  opacity: 0.66;
+  animation-duration: 33s;
+}
+
+@keyframes su-rosette-spin {
+  to { transform: rotate(360deg); }
 }
 
 .su-flagship-grid {
@@ -370,7 +413,8 @@
 
 .su-promo {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  padding-top: 42px;
   max-width: 1120px;
   margin: 0 auto;
   display: grid;
@@ -391,10 +435,28 @@
   position: absolute;
   top: 0;
   left: 12px;
-  width: 140px;
-  height: 48px;
+  width: 96px;
+  height: auto;
   pointer-events: none;
-  opacity: 0.9;
+  z-index: 0;
+}
+
+.su-promo .su-logo,
+.su-promo-copy,
+.su-promo .btn {
+  position: relative;
+  z-index: 1;
+}
+
+.su-rosette.is-promo {
+  width: 168px;
+  aspect-ratio: 1;
+  left: -18px;
+  top: 50%;
+  margin-top: -84px;
+  opacity: 0.38;
+  animation-duration: 30s;
+  z-index: 0;
 }
 
 .su-promo h2 {
@@ -433,16 +495,21 @@
   backdrop-filter: blur(14px);
 }
 
+.su-float {
+  overflow: visible;
+}
+
 .su-float::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 18px;
-  width: 72px;
-  height: 18px;
-  border: 1px solid rgba(230, 184, 92, 0.7);
-  border-bottom: 0;
-  border-radius: 40px 40px 0 0;
+  top: -26px;
+  left: 50%;
+  width: 86px;
+  height: 41px;
+  margin-left: -43px;
+  border: none;
+  border-radius: 0;
+  background: url("/salah-upgrader/assets/mihrab-arch.svg") center / contain no-repeat;
   pointer-events: none;
 }
 
@@ -579,6 +646,15 @@
   .su-showcase-actions .btn {
     flex: 1 1 180px;
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-rosette,
+  .su-frame-arch,
+  .su-crescent,
+  .su-lantern {
+    animation: none;
   }
 }
 

@@ -1,4 +1,4 @@
-/* Mihrab, mimbar, and lantern atmosphere for the Salah Upgrader landing page. */
+/* Pointed ogee mihrab frames and spinning Islamic rosettes. */
 
 body::before {
   background:
@@ -23,72 +23,153 @@ section,
 .card,
 .feat,
 .gallery figure,
-details {
+details,
+.sp-mihrab {
   position: relative;
 }
 
-header.hero::before,
-section::before {
+section > .wrap,
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared pointed-ogee ornament (stroke only, true aspect ratio). */
+.head::before,
+.free::before,
+.hero .wrap > .reveal:first-child::before,
+.feat .copy::before,
+.gallery figure::before,
+details::before {
   content: "";
-  position: absolute;
-  z-index: 2;
-  top: 6px;
-  left: 50%;
-  width: min(460px, 78%);
-  height: 42px;
-  transform: translateX(-50%);
+  display: block;
+  background: url("/salah-upgrader/assets/mihrab-arch.svg") center / contain no-repeat;
   pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 42' fill='none'%3E%3Cpath d='M2 42V16C2 16 90 3 230 3C370 3 458 16 458 16V42' stroke='%23E6B85C' stroke-width='1.6'/%3E%3Cpath d='M14 42V18C14 18 98 8 230 8C362 8 446 18 446 18V42' stroke='%23D9A441' stroke-width='1' opacity='.75'/%3E%3C/svg%3E") center top / contain no-repeat;
+}
+
+.head::before {
+  width: min(240px, 52%);
+  aspect-ratio: 1000 / 475;
+  margin: 0 auto 16px;
 }
 
 .head::after,
 .free .eyebrow::after {
-  content: "";
-  display: block;
-  width: 96px;
-  height: 16px;
-  margin: 14px auto 0;
-  background:
-    linear-gradient(#e6b85c, #e6b85c) center top / 28px 2px no-repeat,
-    linear-gradient(#d9a441, #d9a441) center 7px / 58px 2px no-repeat,
-    linear-gradient(#e6b85c, #e6b85c) center bottom / 92px 2px no-repeat;
+  content: none;
 }
 
-.card {
-  background:
-    radial-gradient(140px 70px at 50% 0%, rgba(230, 184, 92, 0.16), transparent 72%),
-    linear-gradient(180deg, rgba(11, 42, 38, 0.55), rgba(12, 18, 32, 0.35));
-  border-color: rgba(230, 184, 92, 0.32);
-  padding-top: 34px;
+.free::before {
+  width: min(210px, 56%);
+  aspect-ratio: 1000 / 475;
+  margin: 0 auto 14px;
 }
 
-details { padding-top: 28px; }
-
-.card::before,
-.gallery figure::before,
-details::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(168px, 72%);
-  height: 30px;
-  transform: translateX(-50%);
-  pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 28' fill='none'%3E%3Cpath d='M1 28V12C1 12 32 2 80 2C128 2 159 12 159 12V28' stroke='%23E6B85C' stroke-width='1.6'/%3E%3Cpath d='M8 28V14C8 14 36 6 80 6C124 6 152 14 152 14V28' stroke='%23F3D08A' stroke-width='1'/%3E%3C/svg%3E") center top / 100% 30px no-repeat;
+.hero .wrap > .reveal:first-child::before {
+  width: min(210px, 62%);
+  aspect-ratio: 1000 / 475;
+  margin: 0 0 14px;
 }
 
 .feat .copy::before {
+  width: 168px;
+  aspect-ratio: 1000 / 475;
+  margin: 0 0 10px;
+}
+
+.gallery figure::before {
+  width: 82%;
+  aspect-ratio: 1000 / 475;
+  margin: 0 auto 8px;
+}
+
+details {
+  overflow: visible;
+  margin-top: 46px;
+  padding-top: 20px;
+  border-color: rgba(14, 122, 74, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(230, 184, 92, 0.22);
+}
+
+details::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 150px;
+  aspect-ratio: 1000 / 475;
+  margin: 0;
+  transform: translate(-50%, -70%);
+}
+
+/* Feature cards are mihrab niches: pointed crown + continuing side borders. */
+.card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+  container-type: inline-size;
+}
+
+.card:hover {
+  border-color: transparent;
+}
+
+.card::after {
+  display: none;
+}
+
+.card::before {
   content: "";
   display: block;
-  width: 92px;
-  height: 22px;
-  margin-bottom: 8px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 22' fill='none'%3E%3Cpath d='M1 22V9C1 9 18 2 46 2C74 2 91 9 91 9V22' stroke='%23E6B85C' stroke-width='1.4'/%3E%3Cpath d='M8 22V11C8 11 22 6 46 6C70 6 84 11 84 11V22' stroke='%23D9A441' stroke-width='1'/%3E%3C/svg%3E") left top / contain no-repeat;
+  width: 100%;
+  aspect-ratio: 1000 / 587.3;
+  margin-bottom: -14%;
+  background: url("/salah-upgrader/assets/mihrab-crown.svg") center top / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.niche {
+  position: relative;
+  z-index: 1;
+  padding: 8px 11% 3.8cqw;
+  background-color: #10261c;
+  background-image:
+    linear-gradient(#f8e7b0, #f8e7b0),
+    linear-gradient(#e6b85c, #e6b85c),
+    linear-gradient(#0e7a4a, #0e7a4a),
+    linear-gradient(#064e32, #064e32),
+    linear-gradient(#f8e7b0, #f8e7b0),
+    linear-gradient(#e6b85c, #e6b85c),
+    linear-gradient(#0e7a4a, #0e7a4a),
+    linear-gradient(#064e32, #064e32);
+  background-repeat: no-repeat;
+  background-size:
+    0.4% 100%, 1.05% 100%, 2.8% 100%, 3.4% 100%,
+    0.4% 100%, 1.05% 100%, 2.8% 100%, 3.4% 100%;
+  background-position:
+    left 6.5% top, left 6.228% top, left 2.947% top, left 2.647% top,
+    right 6.5% top, right 6.228% top, right 2.947% top, right 2.647% top;
+}
+
+.niche::after {
+  content: "";
+  position: absolute;
+  left: 2.647%;
+  right: 2.647%;
+  bottom: 0;
+  height: 3.4cqw;
+  background:
+    linear-gradient(#10261c, #10261c) center top / 100% 1.15cqw no-repeat,
+    linear-gradient(#e6b85c, #e6b85c) center 0.9cqw / 100% 1.15cqw no-repeat,
+    #064e32;
+  pointer-events: none;
 }
 
 .feat-phones::before {
-  background: radial-gradient(closest-side, rgba(230, 184, 92, 0.2), transparent 72%), radial-gradient(closest-side, rgba(11, 42, 38, 0.45), transparent 70%);
+  background:
+    radial-gradient(closest-side, rgba(230, 184, 92, 0.2), transparent 72%),
+    radial-gradient(closest-side, rgba(11, 42, 38, 0.45), transparent 70%);
 }
 
 .phone {
@@ -98,31 +179,148 @@ details::before {
     0 0 46px -16px rgba(217, 164, 65, 0.45);
 }
 
+/* Wide panels: a tall centered mihrab rising off the top edge, plus side borders. */
 .backup,
 .support-card,
 .cta {
+  overflow: visible;
+  margin-top: 12px;
+  padding-top: 118px;
+  border-radius: 18px;
+  border: 3px solid #0e7a4a;
+  border-top-color: transparent;
   background:
-    radial-gradient(420px 180px at 50% 0%, rgba(230, 184, 92, 0.2), transparent 68%),
+    radial-gradient(420px 180px at 50% 0%, rgba(230, 184, 92, 0.16), transparent 68%),
     radial-gradient(480px 240px at 100% 100%, rgba(11, 42, 38, 0.55), transparent 60%),
     linear-gradient(160deg, #10241f, #0c1220 58%, #14302a);
-  border-color: rgba(230, 184, 92, 0.42);
   box-shadow:
-    0 24px 60px -28px #000,
-    inset 0 0 0 1px rgba(230, 184, 92, 0.16);
+    inset 7px 0 0 -4px rgba(230, 184, 92, 0.85),
+    inset -7px 0 0 -4px rgba(230, 184, 92, 0.85),
+    inset 0 -7px 0 -4px rgba(230, 184, 92, 0.85),
+    0 24px 60px -28px #000;
 }
 
 .backup::before,
 .support-card::before,
-.cta::before {
+.cta::before,
+.hero-arch,
+.sp-mihrab::before {
   content: "";
+  position: absolute;
+  left: 50%;
+  width: min(440px, 78%);
+  aspect-ratio: 1000 / 475;
+  transform: translate(-50%, -86%);
+  top: 0;
+  background: url("/salah-upgrader/assets/mihrab-arch.svg") center / contain no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-arch {
   position: absolute;
   top: 0;
   left: 50%;
-  width: min(320px, 70%);
-  height: 36px;
+  width: min(360px, 78%);
   transform: translateX(-50%);
+  z-index: 0;
+  opacity: 1;
+}
+
+.sp-mihrab {
+  width: min(100%, 460px);
+}
+
+.sp-mihrab::before {
+  position: relative;
+  display: block;
+  left: auto;
+  top: auto;
+  width: min(100%, 420px);
+  margin: 0 auto 10px;
+  transform: none;
+  z-index: 2;
+}
+
+.sp-mihrab .sp-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* Spinning 12-fold rosettes. Transform-only so the spin stays on the compositor. */
+.rosette {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  background: url("/salah-upgrader/assets/islamic-rosette.svg") center / contain no-repeat;
   pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 36' fill='none'%3E%3Cpath d='M1 36V14C1 14 60 3 160 3C260 3 319 14 319 14V36' stroke='%23E6B85C' stroke-width='1.7'/%3E%3Cpath d='M12 36V16C12 16 66 8 160 8C254 8 308 16 308 16V36' stroke='%23F3D08A' stroke-width='1' opacity='.8'/%3E%3C/svg%3E") center top / 100% 36px no-repeat;
+  z-index: 0;
+  transform-origin: center;
+  animation: mz-spin 36s linear infinite;
+  will-change: transform;
+}
+
+.rosette.ccw {
+  animation-direction: reverse;
+}
+
+.r-hero {
+  width: min(540px, 64vw);
+  left: 54%;
+  top: 16%;
+  opacity: 0.5;
+  animation-duration: 42s;
+}
+
+.r-hero-l {
+  width: 190px;
+  left: -8px;
+  top: 72px;
+  opacity: 0.78;
+  animation-duration: 28s;
+}
+
+.r-hero-r {
+  width: 150px;
+  right: 2%;
+  bottom: 6%;
+  opacity: 0.62;
+  animation-duration: 33s;
+}
+
+.r-feat-l {
+  width: 230px;
+  left: -70px;
+  top: 10px;
+  opacity: 0.62;
+  animation-duration: 30s;
+}
+
+.r-feat-r {
+  width: 190px;
+  right: -48px;
+  bottom: 24px;
+  opacity: 0.5;
+  animation-duration: 44s;
+}
+
+.r-qr {
+  width: 128px;
+  left: -18px;
+  top: 78px;
+  opacity: 0.88;
+  animation-duration: 26s;
+  z-index: 3;
+}
+
+.r-qr-b {
+  width: 96px;
+  right: -8px;
+  bottom: 36px;
+  opacity: 0.8;
+  animation-duration: 38s;
+  z-index: 3;
 }
 
 .mz-lanterns {
@@ -168,7 +366,6 @@ details::before {
 .mz-lantern.b { right: 6%; animation-duration: 7.2s; animation-delay: -2s; }
 
 .hero { overflow: visible; }
-.hero .wrap { position: relative; z-index: 1; }
 
 @keyframes mz-sway {
   0%,
@@ -176,17 +373,30 @@ details::before {
   50% { transform: rotate(3.5deg); }
 }
 
-@media (max-width: 720px) {
-  header.hero::before,
-  section::before {
-    width: min(280px, 86%);
-    height: 32px;
-  }
+@keyframes mz-spin {
+  to { transform: rotate(360deg); }
+}
 
+@media (max-width: 720px) {
   .mz-lantern.a { left: 2%; }
   .mz-lantern.b { right: 2%; }
+
+  .r-hero-l { width: 120px; left: -28px; top: 48px; opacity: 0.55; }
+  .r-hero { left: 42%; top: 42%; width: min(340px, 78vw); opacity: 0.4; }
+  .r-feat-l, .r-feat-r { width: 140px; opacity: 0.4; }
+  .r-qr { left: 0; width: 84px; }
+  .r-qr-b { right: 0; width: 72px; }
+
+  .backup::before,
+  .support-card::before,
+  .cta::before {
+    width: min(280px, 86%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mz-lantern { animation: none; }
+  .mz-lantern,
+  .rosette {
+    animation: none;
+  }
 }
