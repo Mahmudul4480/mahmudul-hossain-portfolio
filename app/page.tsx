@@ -17,6 +17,8 @@ import HomeProjects from "@/components/home/HomeProjects";
 import HomeServices from "@/components/home/HomeServices";
 import HomeSkills from "@/components/home/HomeSkills";
 import HomeUrgent from "@/components/home/HomeUrgent";
+import SalahUpgraderPromo from "@/components/salah/SalahUpgraderPromo";
+import SalahUpgraderShowcase from "@/components/salah/SalahUpgraderShowcase";
 import SquareWipe from "@/components/home/SquareWipe";
 
 const script = Caveat({
@@ -64,6 +66,7 @@ export default function HomePage() {
       <HomeMotion />
       <main id="main">
         <HomeHero />
+        <SalahUpgraderShowcase />
         <HomeIntro />
         <HomeAbout />
         <HomeUrgent />
@@ -76,6 +79,7 @@ export default function HomePage() {
         <BlogPreview />
         <WorkflowVideo />
         <HomeFaq />
+        <SalahUpgraderPromo />
         <HomeContact />
       </main>
     </div>

@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import JsonLd from "@/components/JsonLd";
+import SalahUpgraderFloat from "@/components/salah/SalahUpgraderFloat";
 import { siteConfig } from "@/data/site";
 import { fontVariables, inter, jetbrainsMono, spaceGrotesk } from "@/lib/fonts";
 import "./globals.css";
 import "./home.css";
+import "@/components/salah/salah-upgrader.css";
 
 const siteUrl = siteConfig.url;
 const defaultTitle = siteConfig.seoTitle;
@@ -102,6 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
         <JsonLd />
         {children}
+        <SalahUpgraderFloat />
         {isProd && gaId ? (
           <>
             <Script

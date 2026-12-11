@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/salah-upgrader/assets/playstore-icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/salah-upgrader/assets/screens/02_home.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/salah-upgrader/assets/screens/14_today_prayer_times.webp" fetchpriority="high">
 <style>
 :root{--bg:#0C1220;--bg2:#111a2e;--navy:#1F2F4F;--sec:#3E6A8A;--teal:#7FA6A0;--gold:#D9A441;--gold2:#E6B85C;--gold3:#F3D08A;--text:#EEF1F6;--mut:#A9B4C6;--card:rgba(255,255,255,.045);--line:rgba(230,184,92,.2);--edge:rgba(255,255,255,.08);--sh:0 24px 60px -24px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05);--r:22px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -71,7 +71,7 @@ h3{font-size:1.15rem;line-height:1.4;font-weight:700}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--text);background:var(--card);border:1px solid var(--edge);padding:6px 12px;border-radius:999px}
 .pill svg{color:var(--gold2)}
-.hero-phones{position:relative;display:flex;justify-content:center;align-items:center;min-height:500px}
+.hero-phones{position:relative;display:flex;justify-content:center;align-items:center;min-height:600px}
 .halo{position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(80px);opacity:.38;z-index:-1;pointer-events:none}
 .ring{position:absolute;width:min(92vw,460px);aspect-ratio:1;border-radius:50%;border:1px dashed rgba(230,184,92,.22);z-index:-1}
 .ring::after{content:"";position:absolute;inset:34px;border-radius:50%;border:1px solid rgba(127,166,160,.15)}
@@ -122,10 +122,13 @@ h3{font-size:1.15rem;line-height:1.4;font-weight:700}
 .note{font-size:.9rem;color:var(--mut);margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(217,164,65,.06);border-radius:0 12px 12px 0}
 
 /* gallery */
-.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 26px;scrollbar-width:thin;scrollbar-color:#D9A44166 transparent;-webkit-overflow-scrolling:touch}
-.gallery figure{scroll-snap-align:center;flex:none;width:200px}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 28px 32px;scrollbar-width:thin;scrollbar-color:#D9A44166 transparent;-webkit-overflow-scrolling:touch}
+.gallery{align-items:flex-start}
+.gallery figure{scroll-snap-align:center;flex:none;width:220px}
 .gallery .phone{width:100%}
-.gallery figcaption{text-align:center;color:var(--mut);font-size:.88rem;margin-top:12px}
+.gallery figcaption{text-align:center;color:var(--mut);font-size:.88rem;margin-top:12px;line-height:1.45}
+.gallery figcaption strong{display:block;color:var(--text);font-weight:700}
+.gallery figcaption span{display:block;margin-top:4px;font-size:.8rem}
 .gallery::-webkit-scrollbar{height:6px}.gallery::-webkit-scrollbar-thumb{background:#D9A44155;border-radius:9px}
 .hint{text-align:center;color:var(--mut);font-size:.85rem;margin-top:-6px}
 
@@ -138,7 +141,8 @@ h3{font-size:1.15rem;line-height:1.4;font-weight:700}
 
 /* support */
 .support-card{border-radius:30px;padding:30px 20px;background:radial-gradient(520px 280px at 100% 0%,#D9A44133,transparent 60%),radial-gradient(520px 280px at 0% 100%,#7FA6A02b,transparent 60%),linear-gradient(140deg,#1F2F4F,#111a2e 60%,#1a2a48);border:1px solid var(--line);box-shadow:var(--sh);display:grid;gap:30px;align-items:center}
-.support-card h2{margin-bottom:10px}
+.support-card h2{margin-bottom:12px;font-size:clamp(1.45rem,4.4vw,2.15rem);line-height:1.28;letter-spacing:-.015em;max-width:18em}
+.support-card .lead{font-size:1.08rem;max-width:48ch;color:#d7e0ec}
 .sp-uses{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .sp-uses li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(217,164,65,.08);color:var(--gold3);font-size:.92rem}
 .sp-uses li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
@@ -183,6 +187,13 @@ footer .wrap{display:grid;gap:18px}
 .flinks a{color:var(--text)}.flinks a:hover{color:var(--gold2)}
 .copy{font-size:.85rem}
 
+/* live badge */
+.live-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+.live-row .eyebrow{margin-bottom:0}
+.live-badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:#d7ffe8;border:1px solid rgba(61,220,132,.45);padding:5px 12px;border-radius:999px;background:rgba(61,220,132,.1)}
+.live-badge i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84;animation:livepulse 1.8s ease-out infinite}
+@keyframes livepulse{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.in{opacity:1;transform:none}
@@ -191,11 +202,11 @@ footer .wrap{display:grid;gap:18px}
  .wrap{padding:0 24px}
  .grid{grid-template-columns:1fr 1fr}
  .phone{width:260px}
- .hero-phones{min-height:600px}
+ .hero-phones{min-height:700px}
  .hero-phones .p1{width:280px}
  .hero-phones .p2,.hero-phones .p3{width:220px}
  .gallery{padding-left:24px;padding-right:24px}
- .gallery figure{width:220px}
+ .gallery figure{width:240px}
  .backup{padding:44px 40px}
  .cta{padding:48px 40px}
 }
@@ -213,7 +224,7 @@ footer .wrap{display:grid;gap:18px}
  footer .wrap{grid-template-columns:1fr auto;align-items:center}
 }
 @media(max-width:400px){
- .hero-phones{min-height:440px}
+ .hero-phones{min-height:530px}
  .hero-phones .p1{width:220px}
  .hero-phones .p2,.hero-phones .p3{width:160px}
  .tag{font-size:.75rem;padding:6px 10px}
@@ -256,9 +267,12 @@ footer .wrap{display:grid;gap:18px}
 <main id="main">
 <header class="hero" id="top"><div class="wrap">
  <div class="reveal">
-  <span class="eyebrow" data-t="hero_eb">Android salah companion</span>
+  <div class="live-row">
+   <span class="eyebrow" data-t="hero_eb">Android salah companion</span>
+   <span class="live-badge"><i aria-hidden="true"></i><span data-t="hero_live">Live on Google Play</span></span>
+  </div>
   <h1 data-t="hero_h" data-html>Upgrade your salah, <span class='gold'>step by step</span></h1>
-  <p class="lead" style="margin-top:18px" data-t="hero_p">Prayer times and countdown, forbidden times, a full-screen reminder, Kaza board, monthly report, Wishes and Learn—all in one app. No ads.</p>
+  <p class="lead" style="margin-top:18px" data-t="hero_p">Today's prayers sit under a mosque arch, with the active waqt highlighted and a live countdown to the next one. Forbidden times, a full-screen reminder, Kaza board, monthly report, Wishes and Learn. No ads.</p>
   <div class="hero-cta">
    <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.mahmudulhossain.salahupgrader" target="_blank" rel="noopener noreferrer"><svg width="20" height="22" aria-hidden="true"><use href="#i-play"/></svg><span data-t="hero_c1">Get it on Google Play</span></a>
    <a class="btn btn-ghost" href="#screens"><span data-t="hero_c2">Browse the screens</span><svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -275,9 +289,9 @@ footer .wrap{display:grid;gap:18px}
   <div class="halo" style="background:#3E6A8A;left:0;bottom:6%" aria-hidden="true"></div>
   <div class="phone p3"><img src="/salah-upgrader/assets/screens/en/06_reminder.webp" data-bnsrc="/salah-upgrader/assets/screens/06_reminder.webp" width="840" height="1680" alt="Full-screen Asr reminder" data-alt="পূর্ণ-স্ক্রিন আসর রিমাইন্ডার" loading="eager" decoding="async"></div>
   <div class="phone p2"><img src="/salah-upgrader/assets/screens/en/03_home_prayers.webp" data-bnsrc="/salah-upgrader/assets/screens/03_home_prayers.webp" width="840" height="1680" alt="Today's prayer times" data-alt="আজকের নামাজের সময়" loading="eager" decoding="async"></div>
-  <div class="phone p1 float"><img src="/salah-upgrader/assets/screens/en/02_home.webp" data-bnsrc="/salah-upgrader/assets/screens/02_home.webp" width="840" height="1680" alt="Salah Upgrader Home tab" data-alt="Salah Upgrader বাড়ি ট্যাব" loading="eager" fetchpriority="high"></div>
-  <span class="tag t1"><svg width="16" height="16" aria-hidden="true"><use href="#i-clock"/></svg><span data-t="tag1">Countdown to next prayer</span></span>
-  <span class="tag t2"><svg width="16" height="16" aria-hidden="true"><use href="#i-bell"/></svg><span data-t="tag2">Full-screen reminder</span></span>
+  <div class="phone p1 float"><img src="/salah-upgrader/assets/screens/14_today_prayer_times.webp" width="840" height="1867" alt="Today's prayer times under a mosque arch, with Asr in progress and a live countdown to Maghrib" data-alt="আজকের নামাজের সময়: মসজিদের খিলান, এখন চলছে আসর, মাগরিব পর্যন্ত লাইভ কাউন্টডাউন" loading="eager" fetchpriority="high"></div>
+  <span class="tag t1"><svg width="16" height="16" aria-hidden="true"><use href="#i-moon"/></svg><span data-t="tag1">Active waqt highlighted</span></span>
+  <span class="tag t2"><svg width="16" height="16" aria-hidden="true"><use href="#i-clock"/></svg><span data-t="tag2">Live countdown</span></span>
  </div>
 </div></header>
 
@@ -288,7 +302,7 @@ footer .wrap{display:grid;gap:18px}
   <p class="lead" data-t="hl_p">Everything below is visible in the real app screens.</p>
  </div>
  <div class="grid">
-  <div class="card reveal"><div class="ic"><svg width="22" height="22" aria-hidden="true"><use href="#i-clock"/></svg></div><h3 data-t="c1_h">Prayer times</h3><p data-t="c1_p">The five daily prayers, sunrise, and a countdown to the next prayer.</p></div>
+  <div class="card reveal"><div class="ic"><svg width="22" height="22" aria-hidden="true"><use href="#i-clock"/></svg></div><h3 data-t="c1_h">Prayer times</h3><p data-t="c1_p">A mosque-arch schedule: five prayers, the active waqt highlighted, and a live countdown to the next prayer.</p></div>
   <div class="card reveal"><div class="ic t"><svg width="22" height="22" aria-hidden="true"><use href="#i-sun"/></svg></div><h3 data-t="c2_h">Forbidden times</h3><p data-t="c2_p">Sunrise, Zawal and Sunset—the card shows when the next forbidden time starts.</p></div>
   <div class="card reveal"><div class="ic"><svg width="22" height="22" aria-hidden="true"><use href="#i-bell"/></svg></div><h3 data-t="c3_h">Full-screen reminder</h3><p data-t="c3_p">Three buttons: I'm going now, I'll go a bit later, Don't disturb.</p></div>
   <div class="card reveal"><div class="ic t"><svg width="22" height="22" aria-hidden="true"><use href="#i-moon"/></svg></div><h3 data-t="c4_h">Kaza board</h3><p data-t="c4_p">Keeps count of missed prayers left to make up—one at a time.</p></div>
@@ -410,6 +424,7 @@ footer .wrap{display:grid;gap:18px}
  </div>
 </div>
 <div class="gallery reveal" tabindex="0" aria-label="App screenshots">
+ <figure><div class="phone"><img src="/salah-upgrader/assets/screens/14_today_prayer_times.webp" width="840" height="1867" alt="Today's prayer times under a mosque arch, with Asr in progress and a live countdown to Maghrib" data-alt="আজকের নামাজের সময়: মসজিদের খিলান, এখন চলছে আসর, মাগরিব পর্যন্ত লাইভ কাউন্টডাউন" loading="lazy" decoding="async"></div><figcaption><strong data-t="g12">Today's prayer times</strong><span data-t="g12d">Mosque arch, the active waqt, and a live countdown.</span></figcaption></figure>
  <figure><div class="phone"><img src="/salah-upgrader/assets/screens/01_splash.webp" width="840" height="1866" alt="Splash screen" data-alt="স্প্ল্যাশ স্ক্রিন" loading="lazy" decoding="async"></div><figcaption data-t="g1">Splash</figcaption></figure>
  <figure><div class="phone"><img src="/salah-upgrader/assets/screens/en/02_home.webp" data-bnsrc="/salah-upgrader/assets/screens/02_home.webp" width="840" height="1680" alt="Home tab" data-alt="বাড়ি ট্যাব" loading="lazy" decoding="async"></div><figcaption data-t="g2">Home</figcaption></figure>
  <figure><div class="phone"><img src="/salah-upgrader/assets/screens/en/03_home_prayers.webp" data-bnsrc="/salah-upgrader/assets/screens/03_home_prayers.webp" width="840" height="1680" alt="Today's prayer times" data-alt="আজকের নামাজের সময়" loading="lazy" decoding="async"></div><figcaption data-t="g3">Prayer times</figcaption></figure>
@@ -441,8 +456,8 @@ footer .wrap{display:grid;gap:18px}
  <div class="support-card reveal">
   <div>
    <span class="eyebrow" data-t="sp_eb">Optional</span>
-   <h2 data-t="sp_h">Support the app</h2>
-   <p class="lead" data-t="sp_lead">Salah Upgrader has no ads. If it helps your prayers and you'd like to support it, you can do so here. It's entirely optional.</p>
+   <h2 data-t="sp_h">Support Salah Upgrader — Be a Partner in Establishing Salah</h2>
+   <p class="lead" data-t="sp_lead">Salah Upgrader is free, and it carries no ads. If it has become a companion in your salah, you are welcome to become a partner in keeping it that way for others. Support is entirely optional.</p>
    <ul class="sp-uses" aria-label="Where support goes">
     <li data-t="sp_u1">Servers</li>
     <li data-t="sp_u2">Development</li>
@@ -500,7 +515,7 @@ footer .wrap{display:grid;gap:18px}
   <p class="copy" style="margin-top:10px">By <a href="/" style="color:var(--text);font-weight:600">Mahmudul Hossain</a> · © <span id="yr">2026</span></p>
  </div>
  <div class="flinks">
-  <a href="#support" data-t="ft_support">Support the app</a>
+  <a href="#support" data-t="ft_support">Support Salah Upgrader</a>
   <a href="/salah-upgrader/privacy" data-t="ft_priv">Privacy Policy</a>
   <a href="/salah-upgrader/delete-account" data-t="ft_del">Delete account</a>
   <a href="https://play.google.com/store/apps/details?id=com.mahmudulhossain.salahupgrader" target="_blank" rel="noopener noreferrer">Google Play</a>
@@ -510,7 +525,7 @@ footer .wrap{display:grid;gap:18px}
 <script>
 (function(){
 document.documentElement.classList.add('js');
-var BN={"skip": "মূল অংশে যান", "nav_features": "ফিচার", "nav_backup": "ব্যাকআপ", "nav_screens": "স্ক্রিন", "nav_faq": "প্রশ্নোত্তর", "hero_eb": "Android নামাজ সঙ্গী", "hero_h": "আপনার নামাজকে <span class=\"gold\">ধাপে ধাপে</span> আপগ্রেড করুন", "hero_p": "ওয়াক্তের সময় ও কাউন্টডাউন, নিষিদ্ধ সময়, পূর্ণ-স্ক্রিন রিমাইন্ডার, কাজা বোর্ড, মাসিক হিসাব, চাওয়া ও শিখি—সব এক অ্যাপে। কোনো বিজ্ঞাপন নেই।", "hero_c1": "Google Play-তে নিন", "hero_c2": "স্ক্রিনগুলো দেখুন", "p2": "কোনো বিজ্ঞাপন নেই", "p3": "English ও বাংলা", "p4": "অ্যাকাউন্ট ছাড়াই চলে", "tag1": "পরের নামাজের কাউন্টডাউন", "tag2": "পূর্ণ-স্ক্রিন রিমাইন্ডার", "hl_eb": "এক নজরে", "hl_h": "প্রতিদিনের নামাজের জন্য যা দরকার", "hl_p": "নিচের সব কিছু আসল অ্যাপের স্ক্রিনে দেখা যায়।", "c1_h": "ওয়াক্তের সময়", "c1_p": "পাঁচ ওয়াক্তের সময়, সূর্যোদয় আর পরের নামাজ পর্যন্ত কাউন্টডাউন।", "c2_h": "নিষিদ্ধ সময়", "c2_p": "সূর্যোদয়, যাওয়াল ও সূর্যাস্ত—পরের নিষিদ্ধ সময় কখন শুরু, কার্ডেই দেখায়।", "c3_h": "পূর্ণ-স্ক্রিন রিমাইন্ডার", "c3_p": "তিন বোতাম: এখনি যাচ্ছি, একটু পরে যাচ্ছি, বিরক্ত করো না।", "c4_h": "কাজা বোর্ড", "c4_p": "বাকি কাজা নামাজের হিসাব—একটু একটু করে আদায় করুন।", "c5_h": "মাসিক হিসাব", "c5_p": "সময়মতো, দেরিতে ও কাজা—মাস আর ওয়াক্ত অনুযায়ী, সাথে আপগ্রেশন রিপোর্ট।", "c6_h": "চাওয়া ও শিখি", "c6_p": "নিজের দোয়ার লিস্ট রাখুন; শিখি ট্যাবে অ্যাপের প্রতিটি অংশের ব্যাখ্যা।", "f1_eb": "বাড়ি", "f1_h": "আজকের নামাজ, এক স্ক্রিনে", "f1_p": "বাড়ি ট্যাবে সালাম, কাজা বোর্ড, নিষিদ্ধ সময়ের কার্ড, আজকের নামাজের সময় আর আজকের চাওয়া।", "f1_a": "পাঁচ ওয়াক্ত ও সূর্যোদয়ের সময়সূচি", "f1_b": "পরের নামাজ পর্যন্ত কত সময় বাকি", "f1_c": "ইংরেজি তারিখের পাশে হিজরি তারিখ", "nav1": "বাড়ি", "nav2": "হিসাব", "nav3": "চাওয়া", "nav4": "শিখি", "nav5": "আরও", "f2_eb": "রিমাইন্ডার", "f2_h": "ওয়াক্ত হলে পূর্ণ স্ক্রিনে মনে করিয়ে দেয়", "f2_p": "শান্ত দৃশ্যসহ পূর্ণ-স্ক্রিন রিমাইন্ডার। কোন কোন ওয়াক্তে চালু থাকবে আর স্নুজ কত মিনিট—সেটিংসে ঠিক করুন।", "f2_a": "এখনি যাচ্ছি · একটু পরে যাচ্ছি · বিরক্ত করো না", "f2_b": "প্রতি ওয়াক্ত আলাদা করে চালু/বন্ধ", "f2_c": "পূর্ণ স্ক্রিন অথবা সাধারণ নোটিশ—যেটা পছন্দ", "f3_eb": "হিসাব", "f3_h": "নামাজের মাসিক হিসাব", "f3_p": "আপনার নিজের ট্যাপ থেকে হিসাব তৈরি হয়। সময়মতো, দেরিতে আর কাজা—মাস ও ওয়াক্ত অনুযায়ী দেখুন।", "f3_a": "আপগ্রেশন রিপোর্ট: আগের মাসের সাথে তুলনা", "f3_b": "শেষ ৬ মাসের চার্ট", "f3_c": "সব ওয়াক্ত বা আলাদা ওয়াক্ত ধরে বিস্তারিত", "f4_eb": "চাওয়া ও শিখি", "f4_h": "দোয়া লিখে রাখুন, অ্যাপটা বুঝে নিন", "f4_p": "হঠাৎ কিছু চাওয়ার কথা মনে হলে চাওয়া ট্যাবে লিখুন—সেটা পরের নামাজের রিমাইন্ডারে আসে। শিখি ট্যাবে প্রতিটি ফিচার কীভাবে কাজ করে তার ব্যাখ্যা।", "f4_a": "ওয়াক্ত ধরে চাওয়ার লিস্ট", "f4_b": "কবুল হলে “আলহামদুলিল্লাহ” চিহ্ন", "f4_c": "কুরআন বা হাদিসের সূত্র যাচাই করা থাকলে দেখায়", "f5_eb": "সেটিংস", "f5_h": "আপনার এলাকা আর অভ্যাস অনুযায়ী", "f5_p": "নিষিদ্ধ সময়ের মিনিট, হিজরি তারিখ সমন্বয় আর ঘুমের মোড—সব আপনার হাতে।", "f5_a": "হিজরি তারিখ ১–২ দিন আগে/পিছে সরানো", "f5_b": "সূর্যোদয়ের পর, যাওয়াল ও মাগরিবের আগে কত মিনিট", "f5_c": "ঘুমের মোড: ইশার পর থেকে ফজর পর্যন্ত", "bk_eb": "ঐচ্ছিক", "bk_h": "Google সাইন-ইন: শুধু ব্যাকআপের জন্য", "bk_p": "সাইন-ইন করা বাধ্যতামূলক নয়—পুরো অ্যাপ অ্যাকাউন্ট ছাড়াই কাজ করে। আপনার নামাজের রেকর্ড ও দোয়া ফোনেই থাকে, যদি না আপনি ঐচ্ছিক Google ব্যাকআপ চালু করেন। চালু করলে নতুন ফোনে সেগুলো রিস্টোর করতে পারবেন, আর দোয়া জার্নাল আপনার নিজের পাসফ্রেজ দিয়ে এনক্রিপ্ট করা থাকে। এর বাইরে সাইন-ইন অন্য কোনো কাজে ব্যবহার হয় না।", "bk_n": "বিস্তারিত দেখুন <a href=\"/salah-upgrader/privacy\">গোপনীয়তা নীতি</a>-তে। অ্যাকাউন্ট ও ডেটা মুছতে চাইলে: <a href=\"/salah-upgrader/delete-account\">অ্যাকাউন্ট ডিলিট</a>।", "bk_1": "Google সাইন-ইন (ঐচ্ছিক)", "bk_2": "ক্লাউড ব্যাকআপ", "bk_3": "নতুন ফোনে রিস্টোর", "sc_eb": "অ্যাপের ভিতর থেকে", "sc_h": "সব স্ক্রিন", "sc_p": "এগুলো আসল অ্যাপের স্ক্রিনশট, ডেমো ডেটা দিয়ে।", "g1": "স্প্ল্যাশ", "g2": "বাড়ি", "g3": "নামাজের সময়", "g4": "রিমাইন্ডার", "g5": "আপগ্রেশন রিপোর্ট", "g6": "মাসিক হিসাব", "g7": "হিসাবের বিস্তারিত", "g8": "চাওয়া", "g9": "শিখি", "g10": "রিমাইন্ডার সেটিংস", "g11": "সেটিংস", "hint": "← সোয়াইপ করে আরও দেখুন →", "fr_eb": "সবার জন্য", "fr_h": "কোনো বিজ্ঞাপন নেই।", "fr_p": "নামাজের স্ক্রিনে বা অ্যাপের কোথাও কোনো বিজ্ঞাপন নেই।", "n1": "বিজ্ঞাপন", "n2": "সাবস্ক্রিপশন", "n3": "পেওয়াল", "n4": "বাধ্যতামূলক সাইন-ইন", "fq_eb": "প্রশ্নোত্তর", "fq_h": "সাধারণ প্রশ্ন", "q1": "অ্যাপে কি বিজ্ঞাপন আছে?", "a1": "না। অ্যাপের কোথাও কোনো বিজ্ঞাপন নেই।", "q2": "অ্যাকাউন্ট লাগবে কি?", "a2": "না। পুরো অ্যাপ অ্যাকাউন্ট ছাড়াই কাজ করে। আপনার নামাজের রেকর্ড ও দোয়া ফোনেই থাকে, যদি না আপনি ঐচ্ছিক Google ব্যাকআপ চালু করেন; চালু করলে দোয়া জার্নাল আপনার নিজের পাসফ্রেজ দিয়ে এনক্রিপ্ট করা থাকে।", "q3": "পূর্ণ-স্ক্রিন রিমাইন্ডার কীভাবে চালু হয়?", "a3": "সেটিংসে পূর্ণ স্ক্রিন বেছে নিন এবং Android-এর প্রয়োজনীয় অনুমতি দিন। না চাইলে সাধারণ নোটিশও বেছে নিতে পারেন।", "q4": "নিষিদ্ধ সময় কী কী?", "a4": "সূর্যোদয়, যাওয়াল ও সূর্যাস্ত। সময় আনুমানিক; মাযহাব ও স্থানভেদে সামান্য তফাত হতে পারে, এবং সেটিংসে মিনিট ঠিক করা যায়।", "q5": "হিসাব কোথায় দেখব?", "a5": "হিসাব ট্যাবে: মাসিক সারাংশ, আপগ্রেশন রিপোর্ট আর ওয়াক্ত অনুযায়ী বিস্তারিত।", "q6": "অ্যাকাউন্ট ও ডেটা কীভাবে মুছব?", "a6": "এই পেজে নির্দেশনা আছে: <a href=\"/salah-upgrader/delete-account\">/salah-upgrader/delete-account</a>", "q7": "গোপনীয়তা নীতি কোথায়?", "a7": "এই সাইটেই: <a href=\"/salah-upgrader/privacy\">/salah-upgrader/privacy</a>", "ct_h": "আজ থেকেই নামাজ আপগ্রেড শুরু করুন", "ct_p": "Android-এর জন্য, Google Play-তে।", "ft_priv": "গোপনীয়তা নীতি", "ft_del": "অ্যাকাউন্ট ডিলিট", "nav_support": "সাপোর্ট", "ft_support": "অ্যাপটিকে সাপোর্ট করুন", "sp_eb": "ঐচ্ছিক", "sp_h": "অ্যাপটিকে সাপোর্ট করুন", "sp_lead": "Salah Upgrader-এ কোনো বিজ্ঞাপন নেই। অ্যাপটি আপনার নামাজে সাহায্য করলে এবং চাইলে এখান থেকে সাপোর্ট করতে পারেন। এটি সম্পূর্ণ ঐচ্ছিক।", "sp_u1": "সার্ভার", "sp_u2": "ডেভেলপমেন্ট", "sp_u3": "অ্যাপটি বিজ্ঞাপনমুক্ত রাখা", "sp_works": "যেকোনো বাংলাদেশি ব্যাংকের অ্যাপ, বিকাশ, নগদ, রকেট বা যেকোনো Bangla QR অ্যাপ দিয়ে দেওয়া যাবে। আপাতত শুধু বাংলাদেশে।", "sp_contact": "ধন্যবাদ বা রসিদের জন্য Social Media Care-এর সাথে যোগাযোগ করুন:", "sp_trust": "Salah Upgrader তৈরি ও পরিচালনা করেন মাহমুদুল হোসাইন। ডোনেশন জমা হয় তাঁর নিজের প্রতিষ্ঠান Social Media Care-এর বাংলা QR মার্চেন্ট অ্যাকাউন্টে। স্ক্যান করলে নাম দেখাবে SOCIAL MEDIA CARE।", "sp_scan": "ব্যাংক বা মোবাইল ওয়ালেট অ্যাপ দিয়ে স্ক্যান করুন", "sp_dl": "QR ছবিটি সেভ করুন", "sp_hint": "মোবাইলে থাকলে ছবিটি সেভ করে আপনার ব্যাংক বা মোবাইল ওয়ালেট অ্যাপের QR স্ক্যানারে গ্যালারি থেকে বেছে নিন।"};
+var BN={"skip": "মূল অংশে যান", "nav_features": "ফিচার", "nav_backup": "ব্যাকআপ", "nav_screens": "স্ক্রিন", "nav_faq": "প্রশ্নোত্তর", "hero_eb": "Android নামাজ সঙ্গী", "hero_h": "আপনার নামাজকে <span class=\"gold\">ধাপে ধাপে</span> আপগ্রেড করুন", "hero_p": "আজকের নামাজ মসজিদের খিলানে—চলতি ওয়াক্ত হাইলাইট, আর পরের ওয়াক্তের লাইভ কাউন্টডাউন। সাথে নিষিদ্ধ সময়, পূর্ণ-স্ক্রিন রিমাইন্ডার, কাজা বোর্ড, মাসিক হিসাব, চাওয়া ও শিখি। কোনো বিজ্ঞাপন নেই।", "hero_live": "Google Play-তে লাইভ", "hero_c1": "Google Play-তে নিন", "hero_c2": "স্ক্রিনগুলো দেখুন", "p2": "কোনো বিজ্ঞাপন নেই", "p3": "English ও বাংলা", "p4": "অ্যাকাউন্ট ছাড়াই চলে", "tag1": "চলতি ওয়াক্ত হাইলাইট", "tag2": "লাইভ কাউন্টডাউন", "hl_eb": "এক নজরে", "hl_h": "প্রতিদিনের নামাজের জন্য যা দরকার", "hl_p": "নিচের সব কিছু আসল অ্যাপের স্ক্রিনে দেখা যায়।", "c1_h": "ওয়াক্তের সময়", "c1_p": "মসজিদের খিলানে পাঁচ ওয়াক্ত, চলতি ওয়াক্ত হাইলাইট, আর পরের নামাজের লাইভ কাউন্টডাউন।", "c2_h": "নিষিদ্ধ সময়", "c2_p": "সূর্যোদয়, যাওয়াল ও সূর্যাস্ত—পরের নিষিদ্ধ সময় কখন শুরু, কার্ডেই দেখায়।", "c3_h": "পূর্ণ-স্ক্রিন রিমাইন্ডার", "c3_p": "তিন বোতাম: এখনি যাচ্ছি, একটু পরে যাচ্ছি, বিরক্ত করো না।", "c4_h": "কাজা বোর্ড", "c4_p": "বাকি কাজা নামাজের হিসাব—একটু একটু করে আদায় করুন।", "c5_h": "মাসিক হিসাব", "c5_p": "সময়মতো, দেরিতে ও কাজা—মাস আর ওয়াক্ত অনুযায়ী, সাথে আপগ্রেশন রিপোর্ট।", "c6_h": "চাওয়া ও শিখি", "c6_p": "নিজের দোয়ার লিস্ট রাখুন; শিখি ট্যাবে অ্যাপের প্রতিটি অংশের ব্যাখ্যা।", "f1_eb": "বাড়ি", "f1_h": "আজকের নামাজ, এক স্ক্রিনে", "f1_p": "বাড়ি ট্যাবে সালাম, কাজা বোর্ড, নিষিদ্ধ সময়ের কার্ড, আজকের নামাজের সময় আর আজকের চাওয়া।", "f1_a": "পাঁচ ওয়াক্ত ও সূর্যোদয়ের সময়সূচি", "f1_b": "পরের নামাজ পর্যন্ত কত সময় বাকি", "f1_c": "ইংরেজি তারিখের পাশে হিজরি তারিখ", "nav1": "বাড়ি", "nav2": "হিসাব", "nav3": "চাওয়া", "nav4": "শিখি", "nav5": "আরও", "f2_eb": "রিমাইন্ডার", "f2_h": "ওয়াক্ত হলে পূর্ণ স্ক্রিনে মনে করিয়ে দেয়", "f2_p": "শান্ত দৃশ্যসহ পূর্ণ-স্ক্রিন রিমাইন্ডার। কোন কোন ওয়াক্তে চালু থাকবে আর স্নুজ কত মিনিট—সেটিংসে ঠিক করুন।", "f2_a": "এখনি যাচ্ছি · একটু পরে যাচ্ছি · বিরক্ত করো না", "f2_b": "প্রতি ওয়াক্ত আলাদা করে চালু/বন্ধ", "f2_c": "পূর্ণ স্ক্রিন অথবা সাধারণ নোটিশ—যেটা পছন্দ", "f3_eb": "হিসাব", "f3_h": "নামাজের মাসিক হিসাব", "f3_p": "আপনার নিজের ট্যাপ থেকে হিসাব তৈরি হয়। সময়মতো, দেরিতে আর কাজা—মাস ও ওয়াক্ত অনুযায়ী দেখুন।", "f3_a": "আপগ্রেশন রিপোর্ট: আগের মাসের সাথে তুলনা", "f3_b": "শেষ ৬ মাসের চার্ট", "f3_c": "সব ওয়াক্ত বা আলাদা ওয়াক্ত ধরে বিস্তারিত", "f4_eb": "চাওয়া ও শিখি", "f4_h": "দোয়া লিখে রাখুন, অ্যাপটা বুঝে নিন", "f4_p": "হঠাৎ কিছু চাওয়ার কথা মনে হলে চাওয়া ট্যাবে লিখুন—সেটা পরের নামাজের রিমাইন্ডারে আসে। শিখি ট্যাবে প্রতিটি ফিচার কীভাবে কাজ করে তার ব্যাখ্যা।", "f4_a": "ওয়াক্ত ধরে চাওয়ার লিস্ট", "f4_b": "কবুল হলে “আলহামদুলিল্লাহ” চিহ্ন", "f4_c": "কুরআন বা হাদিসের সূত্র যাচাই করা থাকলে দেখায়", "f5_eb": "সেটিংস", "f5_h": "আপনার এলাকা আর অভ্যাস অনুযায়ী", "f5_p": "নিষিদ্ধ সময়ের মিনিট, হিজরি তারিখ সমন্বয় আর ঘুমের মোড—সব আপনার হাতে।", "f5_a": "হিজরি তারিখ ১–২ দিন আগে/পিছে সরানো", "f5_b": "সূর্যোদয়ের পর, যাওয়াল ও মাগরিবের আগে কত মিনিট", "f5_c": "ঘুমের মোড: ইশার পর থেকে ফজর পর্যন্ত", "bk_eb": "ঐচ্ছিক", "bk_h": "Google সাইন-ইন: শুধু ব্যাকআপের জন্য", "bk_p": "সাইন-ইন করা বাধ্যতামূলক নয়—পুরো অ্যাপ অ্যাকাউন্ট ছাড়াই কাজ করে। আপনার নামাজের রেকর্ড ও দোয়া ফোনেই থাকে, যদি না আপনি ঐচ্ছিক Google ব্যাকআপ চালু করেন। চালু করলে নতুন ফোনে সেগুলো রিস্টোর করতে পারবেন, আর দোয়া জার্নাল আপনার নিজের পাসফ্রেজ দিয়ে এনক্রিপ্ট করা থাকে। এর বাইরে সাইন-ইন অন্য কোনো কাজে ব্যবহার হয় না।", "bk_n": "বিস্তারিত দেখুন <a href=\"/salah-upgrader/privacy\">গোপনীয়তা নীতি</a>-তে। অ্যাকাউন্ট ও ডেটা মুছতে চাইলে: <a href=\"/salah-upgrader/delete-account\">অ্যাকাউন্ট ডিলিট</a>।", "bk_1": "Google সাইন-ইন (ঐচ্ছিক)", "bk_2": "ক্লাউড ব্যাকআপ", "bk_3": "নতুন ফোনে রিস্টোর", "sc_eb": "অ্যাপের ভিতর থেকে", "sc_h": "সব স্ক্রিন", "sc_p": "এগুলো আসল অ্যাপের স্ক্রিনশট, ডেমো ডেটা দিয়ে।", "g1": "স্প্ল্যাশ", "g2": "বাড়ি", "g3": "নামাজের সময়", "g4": "রিমাইন্ডার", "g5": "আপগ্রেশন রিপোর্ট", "g6": "মাসিক হিসাব", "g7": "হিসাবের বিস্তারিত", "g8": "চাওয়া", "g9": "শিখি", "g10": "রিমাইন্ডার সেটিংস", "g11": "সেটিংস", "hint": "← সোয়াইপ করে আরও দেখুন →", "fr_eb": "সবার জন্য", "fr_h": "কোনো বিজ্ঞাপন নেই।", "fr_p": "নামাজের স্ক্রিনে বা অ্যাপের কোথাও কোনো বিজ্ঞাপন নেই।", "n1": "বিজ্ঞাপন", "n2": "সাবস্ক্রিপশন", "n3": "পেওয়াল", "n4": "বাধ্যতামূলক সাইন-ইন", "fq_eb": "প্রশ্নোত্তর", "fq_h": "সাধারণ প্রশ্ন", "q1": "অ্যাপে কি বিজ্ঞাপন আছে?", "a1": "না। অ্যাপের কোথাও কোনো বিজ্ঞাপন নেই।", "q2": "অ্যাকাউন্ট লাগবে কি?", "a2": "না। পুরো অ্যাপ অ্যাকাউন্ট ছাড়াই কাজ করে। আপনার নামাজের রেকর্ড ও দোয়া ফোনেই থাকে, যদি না আপনি ঐচ্ছিক Google ব্যাকআপ চালু করেন; চালু করলে দোয়া জার্নাল আপনার নিজের পাসফ্রেজ দিয়ে এনক্রিপ্ট করা থাকে।", "q3": "পূর্ণ-স্ক্রিন রিমাইন্ডার কীভাবে চালু হয়?", "a3": "সেটিংসে পূর্ণ স্ক্রিন বেছে নিন এবং Android-এর প্রয়োজনীয় অনুমতি দিন। না চাইলে সাধারণ নোটিশও বেছে নিতে পারেন।", "q4": "নিষিদ্ধ সময় কী কী?", "a4": "সূর্যোদয়, যাওয়াল ও সূর্যাস্ত। সময় আনুমানিক; মাযহাব ও স্থানভেদে সামান্য তফাত হতে পারে, এবং সেটিংসে মিনিট ঠিক করা যায়।", "q5": "হিসাব কোথায় দেখব?", "a5": "হিসাব ট্যাবে: মাসিক সারাংশ, আপগ্রেশন রিপোর্ট আর ওয়াক্ত অনুযায়ী বিস্তারিত।", "q6": "অ্যাকাউন্ট ও ডেটা কীভাবে মুছব?", "a6": "এই পেজে নির্দেশনা আছে: <a href=\"/salah-upgrader/delete-account\">/salah-upgrader/delete-account</a>", "q7": "গোপনীয়তা নীতি কোথায়?", "a7": "এই সাইটেই: <a href=\"/salah-upgrader/privacy\">/salah-upgrader/privacy</a>", "ct_h": "আজ থেকেই নামাজ আপগ্রেড শুরু করুন", "ct_p": "Android-এর জন্য, Google Play-তে।", "ft_priv": "গোপনীয়তা নীতি", "ft_del": "অ্যাকাউন্ট ডিলিট", "nav_support": "সাপোর্ট", "ft_support": "Salah Upgrader-কে পে করুন", "sp_eb": "ঐচ্ছিক", "sp_h": "Salah Upgrader-কে পে করুন — নামাজ কায়েমের সাথী হোন", "sp_lead": "Salah Upgrader বিনামূল্যে, আর এতে কোনো বিজ্ঞাপন নেই। নামাজ কায়েমে এটি যদি আপনার সাথী হয়ে থাকে, চাইলে আপনিও এই কাজে একজন সাথী হতে পারেন। দেওয়া সম্পূর্ণ ঐচ্ছিক।", "sp_u1": "সার্ভার", "sp_u2": "ডেভেলপমেন্ট", "sp_u3": "অ্যাপটি বিজ্ঞাপনমুক্ত রাখা", "sp_works": "যেকোনো বাংলাদেশি ব্যাংকের অ্যাপ, বিকাশ, নগদ, রকেট বা যেকোনো Bangla QR অ্যাপ দিয়ে দেওয়া যাবে। আপাতত শুধু বাংলাদেশে।", "sp_contact": "ধন্যবাদ বা রসিদের জন্য Social Media Care-এর সাথে যোগাযোগ করুন:", "sp_trust": "Salah Upgrader তৈরি ও পরিচালনা করেন মাহমুদুল হোসাইন। ডোনেশন জমা হয় তাঁর নিজের প্রতিষ্ঠান Social Media Care-এর বাংলা QR মার্চেন্ট অ্যাকাউন্টে। স্ক্যান করলে নাম দেখাবে SOCIAL MEDIA CARE।", "sp_scan": "ব্যাংক বা মোবাইল ওয়ালেট অ্যাপ দিয়ে স্ক্যান করুন", "sp_dl": "QR ছবিটি সেভ করুন", "sp_hint": "মোবাইলে থাকলে ছবিটি সেভ করে আপনার ব্যাংক বা মোবাইল ওয়ালেট অ্যাপের QR স্ক্যানারে গ্যালারি থেকে বেছে নিন।", "g12": "আজকের নামাজের সময়", "g12d": "মসজিদের খিলান, চলতি ওয়াক্ত, আর লাইভ কাউন্টডাউন।"};
 var EN={},L='en',q=function(s){return document.querySelectorAll(s)};
 q('[data-t]').forEach(function(e){EN[e.dataset.t]=e.hasAttribute('data-html')?e.innerHTML:e.textContent});
 q('img[data-alt]').forEach(function(e){e.dataset.en=e.alt});
