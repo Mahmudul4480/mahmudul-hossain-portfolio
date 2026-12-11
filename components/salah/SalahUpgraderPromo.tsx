@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MihrabArch } from "@/components/salah/MihrabDecor";
 import SalahLogo from "@/components/salah/SalahLogo";
 import { SALAH_PATH } from "@/components/salah/links";
 
@@ -6,9 +7,10 @@ export default function SalahUpgraderPromo() {
   return (
     <aside className="su-promo-band" aria-label="Salah Upgrader">
       <div className="su-promo">
-        <SalahLogo size={64} />
+        <MihrabArch className="su-promo-arch" />
+        <SalahLogo size={72} />
         <div className="su-promo-copy">
-          <p className="su-kicker">Play Store app · Live now</p>
+          <p className="su-kicker">Play Store app · 177 countries</p>
           <h2>Salah Upgrader</h2>
           <p>Prayer times under a mosque arch, a live countdown, and a full-screen reminder. Free, with no ads.</p>
         </div>

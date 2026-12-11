@@ -47,7 +47,7 @@ export default function SalahUpgraderFloat() {
         <SalahLogo size={minimized ? 48 : 52} />
         <span className="su-float-copy">
           <strong>Salah Upgrader</strong>
-          <em>Play Store App</em>
+          <em>Play · 177 countries</em>
         </span>
       </Link>
       {minimized ? null : (
