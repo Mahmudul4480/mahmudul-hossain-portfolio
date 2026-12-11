@@ -1,11 +1,14 @@
 import Link from "next/link";
+import SalahUpgraderPromo from "@/components/salah/SalahUpgraderPromo";
 import { siteConfig } from "@/data/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer">
+    <>
+      <SalahUpgraderPromo />
+      <footer className="site-footer">
       <div className="wrap">
         <p>
           © {year} {siteConfig.name} · {siteConfig.location.locality}, {siteConfig.location.country}
@@ -20,5 +23,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

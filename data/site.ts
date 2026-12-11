@@ -41,7 +41,7 @@ export const siteConfig = {
     { label: "Contact", href: "/#contact" },
   ],
   /** Change this when homepage or service copy changes. Sitemap uses it as lastmod. */
-  contentUpdated: "2026-11-14",
+  contentUpdated: "2026-12-11",
   locale: "en_US",
   themeColor: "#090D16",
   keywords: [
@@ -59,6 +59,7 @@ export const siteConfig = {
     "multi-tenant SaaS",
     "PostgreSQL",
     "freelance developer",
+    "Salah Upgrader",
   ],
   knowsAbout: [
     "Next.js",
