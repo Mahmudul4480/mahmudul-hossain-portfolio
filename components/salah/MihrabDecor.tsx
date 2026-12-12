@@ -1,19 +1,20 @@
 export function MihrabArch({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 800 280" fill="none" aria-hidden="true">
-      <path
-        d="M1 280V118C1 118 168 10 400 10C632 10 799 118 799 118V280"
-        stroke="#E6B85C"
-        strokeWidth="2.4"
-      />
-      <path
-        d="M18 280V128C18 128 176 28 400 28C624 28 782 128 782 128V280"
-        stroke="#F3D08A"
-        strokeWidth="1.2"
-        opacity="0.85"
-      />
-    </svg>
+    // Decorative vector frame. next/image would rasterize the aspect we size in CSS.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className={className}
+      src="/salah-upgrader/assets/mihrab-arch.svg"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+    />
   );
+}
+
+/** 12-fold teal-and-gold rosette. Spin it with `.su-rosette` (transform only). */
+export function IslamicRosette({ className }: { className?: string }) {
+  return <span className={className} aria-hidden="true" />;
 }
 
 export function HangingLanterns() {
