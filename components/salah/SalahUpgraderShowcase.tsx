@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Crescent, HangingLanterns, IslamicRosette, MihrabArch } from "@/components/salah/MihrabDecor";
+import { HangingLanterns, IslamicRosette } from "@/components/salah/MihrabDecor";
 import SalahLogo from "@/components/salah/SalahLogo";
 import { SALAH_PATH, SALAH_PLAY, SALAH_PRAYER_SCREEN } from "@/components/salah/links";
 
@@ -23,8 +23,6 @@ export default function SalahUpgraderShowcase() {
       </div>
       <HangingLanterns />
       <div className="su-frame">
-        <MihrabArch className="su-frame-arch" />
-        <Crescent className="su-crescent" />
         <div className="su-flagship-grid">
           <div className="su-showcase-copy">
             <div className="su-logo-stage">
@@ -59,6 +57,7 @@ export default function SalahUpgraderShowcase() {
             </div>
           </div>
           <div className="su-phone-rig">
+            <div className="su-phone-niche" aria-hidden="true" />
             <div className="su-phone">
               <Image
                 src={SALAH_PRAYER_SCREEN}

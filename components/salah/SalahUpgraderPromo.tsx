@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IslamicRosette, MihrabArch } from "@/components/salah/MihrabDecor";
+import { IslamicRosette } from "@/components/salah/MihrabDecor";
 import SalahLogo from "@/components/salah/SalahLogo";
 import { SALAH_PATH } from "@/components/salah/links";
 
@@ -7,7 +7,6 @@ export default function SalahUpgraderPromo() {
   return (
     <aside className="su-promo-band" aria-label="Salah Upgrader">
       <div className="su-promo">
-        <MihrabArch className="su-promo-arch" />
         <IslamicRosette className="su-rosette is-promo is-ccw" />
         <SalahLogo size={72} />
         <div className="su-promo-copy">

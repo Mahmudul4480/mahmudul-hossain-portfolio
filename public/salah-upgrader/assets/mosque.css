@@ -34,44 +34,13 @@ section > .wrap,
   z-index: 1;
 }
 
-/* Fixed-proportion crowns. background-size is always contain — never stretch. */
+.head::after,
+.free .eyebrow::after,
 .head::before,
 .free::before,
 .feat .copy::before,
 .gallery figure::before {
-  content: "";
-  display: block;
-  background: url("/salah-upgrader/assets/mihrab-portal.svg") center / contain no-repeat;
-  pointer-events: none;
-}
-
-.head::before {
-  width: min(280px, 46%);
-  aspect-ratio: 800 / 407;
-  margin: 0 auto 18px;
-}
-
-.head::after,
-.free .eyebrow::after {
   content: none;
-}
-
-.free::before {
-  width: min(220px, 48%);
-  aspect-ratio: 800 / 407;
-  margin: 0 auto 14px;
-}
-
-.feat .copy::before {
-  width: 148px;
-  aspect-ratio: 800 / 407;
-  margin: 0 0 12px;
-}
-
-.gallery figure::before {
-  width: min(168px, 78%);
-  aspect-ratio: 800 / 407;
-  margin: 0 auto 10px;
 }
 
 details {
@@ -80,6 +49,8 @@ details {
 }
 
 /* Feature cards are mihrab niches: pointed crown + continuing side borders. */
+.grid { align-items: stretch; }
+
 .card {
   background: transparent;
   border: none;
@@ -88,6 +59,9 @@ details {
   padding: 0;
   overflow: visible;
   container-type: inline-size;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
 }
 
 .card:hover {
@@ -102,8 +76,8 @@ details {
   content: "";
   display: block;
   width: 100%;
-  aspect-ratio: 800 / 407;
-  margin-bottom: -7%;
+  aspect-ratio: 800 / 460;
+  margin-bottom: -12%;
   background: url("/salah-upgrader/assets/mihrab-niche.svg") center / contain no-repeat;
   pointer-events: none;
 }
@@ -111,37 +85,40 @@ details {
 .niche {
   position: relative;
   z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
   padding: 22px 14% 4.2cqw;
   background-color: #10261c;
   background-image:
     linear-gradient(#f8e7b0, #f8e7b0),
     linear-gradient(#e6b85c, #e6b85c),
-    linear-gradient(#0e7a4a, #0e7a4a),
-    linear-gradient(#083d28, #083d28),
-    linear-gradient(#f8e7b0, #f8e7b0),
-    linear-gradient(#e6b85c, #e6b85c),
-    linear-gradient(#0e7a4a, #0e7a4a),
-    linear-gradient(#083d28, #083d28);
+    linear-gradient(#107e57, #107e57),
+    linear-gradient(#0b5d41, #0b5d41),
+    linear-gradient(#e5c169, #e5c169),
+    linear-gradient(#d4af37, #d4af37),
+    linear-gradient(#107e57, #107e57),
+    linear-gradient(#0b5d41, #0b5d41);
   background-repeat: no-repeat;
   background-size:
-    0.16% 100%, 0.53% 100%, 1.87% 100%, 2.5% 100%,
-    0.16% 100%, 0.53% 100%, 1.87% 100%, 2.5% 100%;
+    0.4% 100%, 0.65% 100%, 1.4% 100%, 2.15% 100%,
+    0.4% 100%, 0.65% 100%, 1.4% 100%, 2.15% 100%;
   background-position:
-    left 6.72% top, left 6.32% top, left 4.5% top, left 4.15% top,
-    right 6.72% top, right 6.32% top, right 4.5% top, right 4.15% top;
+    left 6.85% top, left 6.5% top, left 5.15% top, left 4.75% top,
+    right 6.85% top, right 6.5% top, right 5.15% top, right 4.75% top;
 }
 
 .niche::after {
   content: "";
   position: absolute;
-  left: 4.5%;
-  right: 4.5%;
+  left: 4.75%;
+  right: 4.75%;
   bottom: 0;
-  height: 2.5cqw;
+  height: 2.6cqw;
   background:
     linear-gradient(#10261c, #10261c) center top / 100% 0.7cqw no-repeat,
-    linear-gradient(#e6b85c, #e6b85c) center 0.55cqw / 100% 0.55cqw no-repeat,
-    #083d28;
+    linear-gradient(#e5c169, #e5c169) center 0.55cqw / 100% 0.6cqw no-repeat,
+    #0b5d41;
   pointer-events: none;
 }
 
@@ -158,67 +135,80 @@ details {
     0 0 46px -16px rgba(217, 164, 65, 0.45);
 }
 
-/* Wide sanctuary: rectangular double frame + a crown that keeps its own aspect. */
+/* Closed frames only. No arch is allowed to float with open legs. */
 .backup,
-.support-card,
-.cta,
-.hero .wrap {
-  overflow: visible;
-  border: 1.5px solid rgba(14, 122, 74, 0.85);
-  border-radius: 6px;
-  box-shadow:
-    inset 0 0 0 1px rgba(230, 184, 92, 0.45),
-    inset 0 0 90px rgba(217, 164, 65, 0.1),
-    0 24px 60px -28px #000;
-  background-image:
-    url("/salah-upgrader/assets/mihrab-sprig.svg"),
-    url("/salah-upgrader/assets/mihrab-sprig.svg"),
-    radial-gradient(420px 160px at 50% 0%, rgba(230, 184, 92, 0.16), transparent 70%),
-    linear-gradient(160deg, #10241f, #0c1220 58%, #14302a);
-  background-repeat: no-repeat;
-  background-size: 64px 64px, 64px 64px, auto, auto;
-  background-position: left 7% 46%, right 7% 46%, center top, 0 0;
-}
-
-.backup,
-.support-card,
 .cta {
-  margin-top: 36px;
-  padding-top: 132px;
+  border: 1.5px solid #107e57;
+  box-shadow: inset 0 0 0 1px rgba(229, 193, 105, 0.55);
 }
 
-.hero .wrap {
-  margin-top: 36px;
-  padding-top: 128px;
-  padding-bottom: 18px;
-  background-image:
-    url("/salah-upgrader/assets/mihrab-sprig.svg"),
-    url("/salah-upgrader/assets/mihrab-sprig.svg"),
-    radial-gradient(520px 220px at 50% 0%, rgba(230, 184, 92, 0.14), transparent 68%),
-    linear-gradient(180deg, rgba(16, 36, 31, 0.55), rgba(12, 18, 32, 0.2));
+.support-card {
+  border: 1.5px solid rgba(16, 126, 87, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(229, 193, 105, 0.4);
 }
 
-.backup::before,
-.support-card::before,
-.cta::before,
-.hero .wrap::before {
-  content: "";
+.hero-arch {
+  display: none;
   position: absolute;
+  z-index: 0;
   left: 50%;
   top: 0;
-  width: min(380px, 72%);
-  aspect-ratio: 800 / 407;
-  transform: translate(-50%, -42%);
-  background: url("/salah-upgrader/assets/mihrab-portal.svg") center / contain no-repeat;
+  bottom: 6%;
+  width: min(250px, 46%);
+  transform: translateX(-50%);
   pointer-events: none;
-  z-index: 0;
+  container-type: inline-size;
 }
 
-.hero-arch { display: none; }
+.hero-arch::before {
+  content: "";
+  display: block;
+  width: 100%;
+  aspect-ratio: 800 / 460;
+  margin-bottom: -12%;
+  background: url("/salah-upgrader/assets/mihrab-niche.svg") center / contain no-repeat;
+}
+
+.hero-arch::after {
+  content: "";
+  position: absolute;
+  left: 4.75%;
+  right: 4.75%;
+  top: 44cqw;
+  bottom: 0;
+  border: 2.1cqw solid #0b5d41;
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  box-shadow: inset 0 0 0 0.4cqw #e5c169, 0 0 28px rgba(212, 175, 55, 0.2);
+}
+
+.hero-phones .p1 { z-index: 2; }
+
+.hero-phones::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 16%;
+  right: 14%;
+  top: 6%;
+  bottom: 4%;
+  border-radius: 48px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(229, 193, 105, 0.2), rgba(16, 126, 87, 0.14) 46%, transparent 72%);
+  box-shadow: inset 0 0 0 1px rgba(229, 193, 105, 0.28);
+}
 
 .sp-mihrab {
-  width: min(100%, 420px);
+  width: min(100%, 440px);
   margin-inline: auto;
+  position: relative;
+  padding-bottom: 16px;
+  background:
+    linear-gradient(#e5c169, #e5c169) left 6.5% top / 0.55% 100% no-repeat,
+    linear-gradient(#e5c169, #e5c169) right 6.5% top / 0.55% 100% no-repeat,
+    linear-gradient(#107e57, #107e57) left 4.75% top / 2.1% 100% no-repeat,
+    linear-gradient(#107e57, #107e57) right 4.75% top / 2.1% 100% no-repeat;
 }
 
 .sp-mihrab::before {
@@ -228,8 +218,8 @@ details {
   left: auto;
   top: auto;
   width: 100%;
-  aspect-ratio: 800 / 407;
-  margin: 0 auto 12px;
+  aspect-ratio: 800 / 460;
+  margin: 0 0 -12%;
   transform: none;
   background: url("/salah-upgrader/assets/mihrab-niche.svg") center / contain no-repeat;
   z-index: 2;
@@ -239,12 +229,24 @@ details {
 .sp-mihrab .sp-card {
   position: relative;
   z-index: 1;
-  width: 100%;
-  box-shadow:
-    0 0 0 8px #10261c,
-    0 0 0 11px #0e7a4a,
-    0 0 0 13px #e6b85c,
-    0 30px 60px -26px #000;
+  width: auto;
+  margin: 0 4.75% 0;
+  box-shadow: 0 24px 50px -24px #000;
+}
+
+.sp-mihrab::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 4.75%;
+  right: 4.75%;
+  bottom: 0;
+  height: 12px;
+  background:
+    linear-gradient(#10261c, #10261c) center top / 100% 3px no-repeat,
+    linear-gradient(#e5c169, #e5c169) center 3px / 100% 3px no-repeat,
+    #0b5d41;
+  pointer-events: none;
 }
 
 /* Spinning 12-fold rosettes. Transform-only so the spin stays on the compositor. */
@@ -305,21 +307,21 @@ details {
 }
 
 .r-qr {
-  width: 108px;
-  left: -48px;
-  top: 36px;
-  opacity: 0.8;
+  width: 96px;
+  left: -78px;
+  top: 18%;
+  opacity: 0.72;
   animation-duration: 26s;
-  z-index: 1;
+  z-index: 0;
 }
 
 .r-qr-b {
-  width: 84px;
-  right: -36px;
-  bottom: 48px;
-  opacity: 0.75;
+  width: 78px;
+  right: -64px;
+  bottom: 8%;
+  opacity: 0.68;
   animation-duration: 38s;
-  z-index: 1;
+  z-index: 0;
 }
 
 .mz-lanterns {
