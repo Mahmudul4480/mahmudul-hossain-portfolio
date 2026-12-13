@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { IslamicRosette } from "@/components/salah/MihrabDecor";
 import SalahLogo from "@/components/salah/SalahLogo";
 import { SALAH_PATH } from "@/components/salah/links";
+import { SalahPromoLink } from "@/components/tracking/PlayStoreLink";
 
 export default function SalahUpgraderPromo() {
   return (
@@ -14,9 +14,9 @@ export default function SalahUpgraderPromo() {
           <h2>Salah Upgrader</h2>
           <p>Prayer times under a mosque arch, a live countdown, and a full-screen reminder. Free, with no ads.</p>
         </div>
-        <Link href={SALAH_PATH} className="btn su-btn-gold">
+        <SalahPromoLink href={SALAH_PATH} placement="inline_promo" className="btn su-btn-gold">
           Open Salah Upgrader
-        </Link>
+        </SalahPromoLink>
       </div>
     </aside>
   );
