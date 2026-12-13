@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { HangingLanterns, IslamicRosette } from "@/components/salah/MihrabDecor";
 import SalahLogo from "@/components/salah/SalahLogo";
-import { SALAH_PATH, SALAH_PLAY, SALAH_PRAYER_SCREEN } from "@/components/salah/links";
+import { SALAH_PATH, SALAH_PRAYER_SCREEN } from "@/components/salah/links";
+import { PlayStoreLink } from "@/components/tracking/PlayStoreLink";
 
 function PlayGlyph() {
   return (
@@ -40,10 +41,10 @@ export default function SalahUpgraderShowcase() {
               <Link href={SALAH_PATH} className="btn su-btn-gold">
                 See Salah Upgrader
               </Link>
-              <a className="btn su-btn-ghost" href={SALAH_PLAY} target="_blank" rel="noopener noreferrer">
+              <PlayStoreLink placement="home_flagship" className="btn su-btn-ghost">
                 <PlayGlyph />
                 Get it on Google Play
-              </a>
+              </PlayStoreLink>
             </div>
             <p>
               Live on Google Play in 177 countries. Today&apos;s five prayers sit under a mosque

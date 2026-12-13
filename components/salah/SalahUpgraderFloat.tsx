@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import SalahLogo from "@/components/salah/SalahLogo";
 import { SALAH_PATH } from "@/components/salah/links";
+import { trackPlayStoreClick } from "@/lib/tracking";
 
 const STORAGE_KEY = "su-float";
 
@@ -43,6 +44,8 @@ export default function SalahUpgraderFloat() {
         href={SALAH_PATH}
         className="su-float-link"
         aria-label="Salah Upgrader, Play Store app"
+        data-su-placement="floating_card"
+        onClick={() => trackPlayStoreClick("floating_card", { includeAdsConversion: false })}
       >
         <SalahLogo size={minimized ? 48 : 52} />
         <span className="su-float-copy">
