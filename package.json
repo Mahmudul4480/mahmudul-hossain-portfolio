@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write .",
-    "setup": "node scripts/setup-assets.mjs"
+    "setup": "node scripts/setup-assets.mjs",
+    "postinstall": "node scripts/patch-next-font-loader.mjs"
   },
   "dependencies": {
     "feed": "^6.0.0",
