@@ -2,104 +2,153 @@
 
 **Salah Upgrader** — a prayer-time reminder app  
 **Developer:** Mahmudul Hossain (individual developer, Chattogram, Bangladesh)  
-**Package:** com.mahmudulhossain.salahupgrader  
+**Package:** `com.mahmudulhossain.salahupgrader`  
 **Contact:** hello@mahmudulhossain.com  
-**Last updated:** November 29, 2026
+**Last updated:** December 20, 2026
 
 ### 1. Summary
-Salah Upgrader reminds you of your daily prayers. You can use the whole app **without an account**. Your prayer records, qaza, duas and needs, settings and exact location stay on your phone.
 
-Two things can leave your phone:
-- Basic app-usage statistics (Google Analytics for Firebase), always.
-- **Optional cloud backup**, only if you sign in with Google and turn backup on. Without that, none of your prayer data is uploaded.
+Salah Upgrader reminds you of your daily prayers. You can use the core app **without an account**. Your prayer records, qaza ledger, Ramadan Planner entries, Hayd/Nifas pause status, duas and needs, and reminder settings stay on your phone unless you choose to turn on optional cloud backup.
 
-The app shows no ads, does not use your advertising ID, does not use the camera, and we do not sell personal data. Optional donations are paid through Google Play.
+Three categories of data may leave your phone:
+
+1. **App usage analytics (Google Analytics for Firebase)** to understand app stability, features, and performance.
+2. **Advertising measurement and audience events (Meta SDK / Google Analytics for Firebase)** — limited strictly to non-sensitive technical and funnel events (such as app install, app open, onboarding completion, alarm/reminder setup, and optional Play Billing purchases), together with your Android Advertising ID (where permitted by law and your settings) — to measure our marketing campaigns and build Custom Audiences and Lookalike Audiences on Meta (Facebook and Instagram).
+3. **Optional Google Sign-In and cloud backup**, only if you choose to sign in with Google and turn backup on.
+
+**What we never do:** Salah Upgrader shows **no third-party ads inside the app**, never uses the camera, never sells personal data for money, and **never sends your prayer status, qaza counts, Hayd/Nifas status, or personal duas to Meta or any advertising partner**.
+
+---
 
 ### 2. What stays on your phone unless you turn on backup
-- Your prayer log, qaza ledger, pauses, repayments, old-qaza numbers and monthly reports.
-- Your duas and needs (also kept encrypted on the phone).
-- Your reminder, alarm and sleep-mode settings.
-- Your exact location. It is used only on the phone to calculate prayer times. You can pick a city instead.
 
-To remove this data from your phone, clear the app's data in Android settings or uninstall the app.
+- Your daily prayer log, qaza ledger, pauses (including optional Hayd/Nifas pause), Qaza Roza count, repayments, old-qaza numbers, Ramadan Planner progress, and monthly reports.
+- Your personal duas and needs (kept encrypted on your phone).
+- Your reminder, alarm, sleep-mode, and selected city settings.
+- Prayer times are calculated on your phone from your chosen city; the app does not request precise GPS location permission.
 
-### 3. Google sign-in and cloud backup (optional)
+To remove this data from your phone, clear the app's data in Android Settings or uninstall the app.
 
-**Why sign in.** Backup lets you bring your prayer history to a new phone. It needs a Google account so that only you can reach your backup. Signing in does nothing else: it is not needed for reminders, qaza or anything else in the app.
+---
 
-**Sign-in data.** When you choose "Continue with Google", Google and Firebase Authentication give us your Google account **name, email address and profile photo link**, and create a **user ID** (a random Firebase ID). Firebase Authentication also processes your **IP address** for security and abuse prevention. We use these only to sign you in and to keep your backup under your account. We do not send you email, use them for advertising, or share them.
+### 3. Optional Google Sign-In, Email, and Cloud Backup
 
-**Turning backup on.** Backup is off until you turn it on. When on, once a day (and when you tap "Back up now") the app uploads to our Firebase project (Google Cloud Firestore):
-1. **Prayer records:** for each day and prayer: the date, which prayer, the status (on time, late, qaza, missed and similar), the outcome, and the time you answered. No message text, no notes.
-2. **Qaza ledger:** which qaza you made up and when, corrections you made, and which qaza reminders you answered.
-3. **Old qaza** numbers you entered (for example how many fasts or prayers you owe), if any.
-4. **History range:** from which date your records start and any unknown gaps, so a restored phone does not wrongly count unknown days as missed.
-5. **Duas and needs (only if you set a backup passphrase):** your needs and your per-prayer wishes, **encrypted on your phone before upload** (see below).
+**Why sign in.** Signing in with Google is optional and is not required for prayer reminders or daily tracking. It lets you back up and restore your prayer history across devices.
 
-**Prayer records are sensitive.** Prayer habits can reveal religious practice. We treat items 1 to 3 as sensitive: they are uploaded only if you turn backup on, used only to back up and restore for you, never used for advertising or analytics, never sold and never shared with anyone.
+**Sign-in data.** When you choose "Continue with Google", Google and Firebase Authentication provide your Google account **name, email address, and profile photo link**, and create a random **Firebase user ID**. Firebase Authentication also processes your **IP address** for security and abuse prevention. We use this information to authenticate you and keep your backup tied to your account.
 
-**Be clear about what we can and cannot read.**
-- **Duas and needs (item 5)** are sealed on your phone with a key made from your passphrase (AES-256-GCM, key from PBKDF2-SHA256). Your passphrase and the key never leave your phone. We, Google and anyone who gets into the server see only scrambled data and cannot read your duas. **If you forget the passphrase, they cannot be recovered by anyone.** A weak passphrase is easier to guess, so choose a long one.
-- **Prayer records, qaza ledger, old-qaza numbers and history range (items 1 to 4)** are **not** encrypted with your passphrase. They are protected in transit (HTTPS) and at rest by Google, and our security rules let only your signed-in account read or change them. As the developer I hold administrator access to the Firebase project, so I could technically open them; I do not look at them, and I will not use them for anything but your backup.
+**Optional email communications.** We will send product updates or announcements to your email **only if you explicitly opt in**. You can opt out or unsubscribe at any time. We never sell your email address.
 
-**Restoring.** On a new phone, sign in with the same Google account and tap "Restore a backup". Restore only adds what is missing; it never overwrites newer data on the phone.
+**Turning backup on.** Backup is off until you turn it on. When enabled, the app uploads to our Firebase project (Google Cloud Firestore):
 
-### 4. Other information collected when you use the app
+1. **Prayer records:** date, prayer name, status (on time, late, qaza, missed, exempt), outcome, and response time. No personal notes.
+2. **Qaza ledger:** made-up prayers/fasts, corrections, and qaza reminder responses.
+3. **Old qaza numbers:** any starting counts you entered.
+4. **History range:** record start date and any unknown gaps.
+5. **Duas and needs (only if you set a backup passphrase):** encrypted on your phone before upload using AES-256-GCM (key derived via PBKDF2-SHA256). Your passphrase never leaves your phone; neither we nor Google can read them. If you forget the passphrase, they cannot be recovered.
 
-**Usage statistics (Google Analytics for Firebase).** We use Google Analytics for Firebase to learn how the app is used and to fix problems. It collects:
-- **App events:** app opened, reminder shown, reminder answered (with the prayer name and the action), prayer logged (prayer name and status), onboarding finished, monthly report viewed, screen views and sessions. These carry only fixed values such as the prayer name, never your name, duas or notes.
+**Religious data is strictly separated from advertising.** Prayer habits, qaza records, Hayd/Nifas pause status, and duas can reveal religious practice. We treat them as **sensitive personal data**: they are used solely for your personal backup and restore, are **never** used for advertising or audience targeting, are **never** shared with Meta or ad networks, and are **never** sold.
+
+---
+
+### 4. Analytics, Advertising Measurement, and Audience Building
+
+#### A. Google Analytics for Firebase
+We use Google Analytics for Firebase to measure app performance, fix bugs, understand feature adoption, and evaluate marketing effectiveness. It may collect:
+- **App events:** app install/first open, app open, onboarding finished, alarm/reminder setup, screen views, sessions, and Play Billing purchase/donation events (product ID and value).
 - **App and device information:** app version, device model, Android version, language.
-- **Approximate location:** country or region, worked out by Google from your IP address. Not your GPS position.
-- **Identifiers:** a random app-instance ID and a Firebase installation ID.
-- **Purchase events:** if you donate, Analytics may record the event with the product name and price.
+- **Approximate location:** country or region derived by Google from your IP address (not GPS).
+- **Identifiers:** Firebase installation ID, app-instance ID, and (where permitted by law and user settings) Android Advertising ID.
 
-There is no in-app switch to turn Analytics off. These statistics are not linked to your name or email. We do not request or use your Android **advertising ID**.
+#### B. Meta (Facebook) SDK — Ad Measurement, Custom Audiences & Lookalike Audiences
+We use the **Meta SDK for Android** (provided by Meta Platforms, Inc. / Meta Platforms Ireland Limited) to measure the performance of our ads on Facebook and Instagram, build **Custom Audiences** (to re-engage people who installed or used the app), and build **Lookalike Audiences** (to reach new people with similar interests).
 
-**Downloading reminder messages.** The app may download our public list of reminder messages and voice audio from our Firebase project. Like any download, this lets Google (our host) see your IP address and the request. No personal data is uploaded.
+**Data sent to Meta is strictly limited to non-sensitive events:**
+- **Standard funnel events:** App Install, App Open / Activate, Onboarding / Registration Completed, Alarm / Reminder Set, and optional Play Billing Purchase / Donation events.
+- **Technical & advertising identifiers:** Android Advertising ID (`AD_ID`), device model, OS version, app version, language, and IP address (for approximate region and attribution).
 
-**Location.** Foreground location (approximate or precise) is read only to calculate prayer times and stays on the phone. We do not use background location.
+**Sensitive data exclusion:** We **never** send your prayer logs, missed/prayed status, qaza counts, Hayd/Nifas status, or personal duas/notes to Meta.
 
-**Donations.** A donation is an optional one-time payment through Google Play Billing. Google handles the payment; we never see your card or bank details. A donation unlocks nothing. Your purchase record is held by Google.
+#### C. Consent and Opt-Out Controls
+- **In-app setting:** You can turn off advertising/Meta event sharing at any time inside the app's **Settings → Privacy / Ad Measurement** toggle.
+- **UK & EEA users:** Advertising measurement and Meta SDK event sharing run **only after you give consent**, and you can withdraw consent at any time in Settings.
+- **Android device control:** You can reset or delete your Android Advertising ID at any time in **Android Settings → Google → Ads → Delete advertising ID** (or **Opt out of Ads Personalization**).
+- **Meta ad preferences:** You can manage how Meta uses off-Facebook activity in your Facebook/Instagram **Accounts Center → Ad Preferences**.
 
-### 5. Sharing
-- **Google (Firebase Authentication, Cloud Firestore, Analytics, Google Play)** are our service providers. They process data for us under their own terms: https://firebase.google.com/support/privacy and https://policies.google.com/privacy.
-- We may disclose data if the law requires.
-- We do not sell personal data and do not share it with advertisers or data brokers. Nothing in your backup is visible to anyone but you (and to me only as described in section 3).
+---
 
-Google may process data on servers in other countries.
+### 5. In-App Purchases and Donations
 
-### 6. How long we keep it
-| Data | How long |
-|---|---|
+Optional one-time feature unlocks (such as the **Ramadan 1–30 Planner**) and optional one-time donations are processed exclusively through **Google Play Billing**. Google handles all payment processing; we never see your card or bank details.
+
+---
+
+### 6. Sharing and Third-Party Service Providers
+
+We share data only with the following processors and partners, strictly for the purposes described above:
+
+- **Google LLC / Google Ireland Limited** (Firebase Authentication, Cloud Firestore, Google Analytics for Firebase, Google Play Billing): [Google Privacy Policy](https://policies.google.com/privacy) · [Firebase Privacy](https://firebase.google.com/support/privacy)
+- **Meta Platforms, Inc. / Meta Platforms Ireland Limited** (Meta SDK for ad attribution, Custom Audiences, and Lookalike Audiences — non-sensitive events only): [Meta Privacy Policy](https://www.facebook.com/privacy/policy)
+- **Legal compliance:** We may disclose information if required by applicable law.
+
+We do **not** sell personal data for money, and we do **not** share sensitive religious or backup data with any advertiser or data broker. Service providers may process data on servers in the United States, the European Economic Area, or other countries under applicable data-transfer safeguards.
+
+---
+
+### 7. Data Retention
+
+| Data | How long we keep it |
+| --- | --- |
 | Data on your phone | Until you clear app data or uninstall |
-| Google sign-in record (name, email, photo link, user ID) | Until you delete your account (section 7) |
-| Backup (prayer records, ledger, old qaza, history range, encrypted duas and needs) | Until you delete the backup or your account. We do not delete it automatically because you stop using the app. |
-| Analytics events | 14 months, then Google deletes them automatically |
-| Purchase records | Held by Google Play under Google's rules |
-| Copies in Google's own backups after deletion | A limited period until overwritten |
+| Google sign-in record (name, email, photo link, user ID) | Until you delete your account (Section 8) |
+| Cloud backup (prayer records, qaza ledger, encrypted duas) | Until you delete the backup or your account |
+| Firebase Analytics events | Up to 14 months, then automatically deleted by Google |
+| Meta SDK ad-measurement events | Retained by Meta according to Meta's data retention policies (typically 180 days for Custom Audience membership unless refreshed) |
+| Play Billing purchase records | Held by Google Play under Google's rules |
 
-### 7. Your choices and deleting data
-- **Not signing in** keeps everything on your phone.
-- **Delete only the backup:** Backup & restore → "Turn off and delete the backup from the server". This removes every backup document from our server and the backup key from your phone. Your Google sign-in record stays until you delete your account.
-- **Delete your account:** More → "Delete my account". You confirm with Google, then we delete your backup and your sign-in record. Prayer records, qaza, duas and needs on your phone stay.
-- **Without the app:** email hello@mahmudulhossain.com from your Google account email with the subject "Delete my Salah Upgrader account". We delete within 30 days. Details: https://www.mahmudulhossain.com/salah-upgrader/delete-account.
-- Analytics statistics are not linked to your name and expire by themselves (section 6).
-- Questions, or a request to know, correct or remove anything we hold: hello@mahmudulhossain.com.
+---
 
-### 8. Security
-Connections use HTTPS. Duas and needs on your phone are encrypted, and in the backup they are encrypted with your passphrase. The backup is accessible only to your signed-in account by our security rules. No system is perfectly secure.
+### 8. Your Choices, Regional Privacy Rights (UK, EEA & USA), and Deleting Data
 
-### 9. Children
-The app is for people aged 13 and over and is not directed to children under 13.
+- **Use without an account:** Not signing in keeps your personal prayer data on your phone.
+- **Opt out of ad tracking / sharing:** Turn off **Ad Measurement** in app Settings, delete your Android Advertising ID in Android Settings, or email `hello@mahmudulhossain.com`.
+- **Delete only the backup:** Open **Backup & restore → Turn off and delete the backup from the server**.
+- **Delete your account in-app:** Open **More → Delete my account**. After Google confirmation, your backup and sign-in record are deleted.
+- **Delete your account without the app:** Email `hello@mahmudulhossain.com` from your Google account email with the subject **"Delete my Salah Upgrader account"**. We delete within 30 days. Details: https://www.mahmudulhossain.com/salah-upgrader/delete-account
+- **UK & EEA residents (UK GDPR / EU GDPR):** Our legal basis for optional cloud backup is **performance of a service you requested / consent**; for advertising measurement and Meta SDK sharing, our legal basis is your **explicit consent** (which you may withdraw at any time). You have the right to access, correct, delete, restrict, or export your data, and to lodge a complaint with your local data protection authority (such as the UK ICO).
+- **US residents (California CCPA/CPRA and other US state privacy laws):** Under California and similar state laws, sharing app-event data and Advertising ID with Meta for Custom/Lookalike Audiences may be classified as **"sharing" for cross-context behavioral advertising / targeted advertising**. You have the right to **opt out of targeted advertising/sharing** at any time (via in-app Settings, Android Ads settings, or emailing us), as well as the right to know, access, correct, and delete your personal data without discrimination. We do not sell personal data for money.
 
-### 10. Possible future Family feature
-We may later add an optional Family feature so that people who agree can see each other's prayer status. It is **not part of this version** and nothing about it is collected now. Prayer habits can reveal religious practice, so if we add it we will treat that information as **sensitive**: it will be shared only with the family you agree to join, used only for that purpose, never used for advertising and never sold. We will update this policy and tell you in the app before it starts.
+---
 
-### 11. Changes
-We will post changes here and update the date. If what we collect changes, the app will tell you.
+### 9. Security
 
-### 12. Contact
-Mahmudul Hossain — hello@mahmudulhossain.com — https://www.mahmudulhossain.com
+All network connections use HTTPS/TLS. Duas and needs are encrypted on your phone and end-to-end encrypted with your passphrase in cloud backup. Backup access is restricted to your signed-in account via Firebase security rules. No system is 100% immune to risk.
+
+---
+
+### 10. Children
+
+Salah Upgrader is intended for users aged **13 and older** (or 16 and older where required by local law in the EEA/UK without parental consent) and is not directed to children under 13. We do not knowingly collect advertising or personal data from children.
+
+---
+
+### 11. Possible Future Family Feature
+
+We may later introduce an optional Family feature allowing consenting members to view prayer status. It is **not active** unless you opt in. Any religious data in that feature will remain sensitive, shared only with family members you approve, and never used for advertising.
+
+---
+
+### 12. Changes to This Policy
+
+We will post updates on this page and revise the "Last updated" date. For material changes to data collection or advertising practices, we will notify you inside the app.
+
+---
+
+### 13. Contact
+
+**Mahmudul Hossain**  
+Email: hello@mahmudulhossain.com  
+Website: https://www.mahmudulhossain.com
 
 ---
 
@@ -107,101 +156,78 @@ Mahmudul Hossain — hello@mahmudulhossain.com — https://www.mahmudulhossain.c
 
 **Salah Upgrader** — নামাজের সময়ের রিমাইন্ডার অ্যাপ  
 **ডেভেলপার:** মাহমুদুল হোসাইন (ব্যক্তিগত ডেভেলপার, চট্টগ্রাম, বাংলাদেশ)  
-**প্যাকেজ:** com.mahmudulhossain.salahupgrader  
+**প্যাকেজ:** `com.mahmudulhossain.salahupgrader`  
 **যোগাযোগ:** hello@mahmudulhossain.com  
-**সর্বশেষ আপডেট:** ২৯ নভেম্বর ২০২৬
+**সর্বশেষ আপডেট:** ২০ ডিসেম্বর ২০২৬
 
 ### ১. সারসংক্ষেপ
-Salah Upgrader আপনাকে প্রতিদিনের নামাজের কথা মনে করিয়ে দেয়। পুরো অ্যাপ **অ্যাকাউন্ট ছাড়াই** ব্যবহার করা যায়। আপনার নামাজের হিসাব, কাযা, দোয়া ও চাওয়া, সেটিংস আর সঠিক লোকেশন ফোনেই থাকে।
 
-দুটি জিনিস ফোনের বাইরে যেতে পারে:
-- অ্যাপ ব্যবহারের সাধারণ পরিসংখ্যান (Google Analytics for Firebase), সবসময়।
-- **ঐচ্ছিক ক্লাউড ব্যাকআপ**, শুধু যদি আপনি Google দিয়ে সাইন-ইন করে ব্যাকআপ চালু করেন। তা না করলে আপনার নামাজের কোনো তথ্য আপলোড হয় না।
+Salah Upgrader আপনাকে প্রতিদিনের নামাজের কথা মনে করিয়ে দেয়। মূল অ্যাপটি **অ্যাকাউন্ট ছাড়াই** ব্যবহার করা যায়। আপনি ঐচ্ছিক ক্লাউড ব্যাকআপ চালু না করলে আপনার নামাজের হিসাব, কাযার খাতা, রমযান প্ল্যানার, হায়েজ/নিফাস বিরতি, দোয়া ও চাওয়া এবং সেটিংস আপনার ফোনেই থাকে।
 
-অ্যাপে কোনো বিজ্ঞাপন নেই, আপনার বিজ্ঞাপন আইডি বা ক্যামেরা ব্যবহার করা হয় না, আর আমরা ব্যক্তিগত তথ্য বিক্রি করি না। ঐচ্ছিক ডোনেশন Google Play-এর মাধ্যমে দেওয়া হয়।
+তিন ধরনের তথ্য ফোনের বাইরে যেতে পারে:
+
+১. **অ্যাপ ব্যবহারের পরিসংখ্যান (Google Analytics for Firebase)** — অ্যাপের মান উন্নয়ন ও বাগ ফিক্সের জন্য।  
+২. **বিজ্ঞাপন পরিমাপ ও অডিয়েন্স ইভেন্ট (Meta SDK ও Firebase)** — শুধু সাধারণ ও অসংবেদনশীল ইভেন্ট (যেমন অ্যাপ ইন্সটল, অ্যাপ ওপেন, অনবোর্ডিং সম্পন্ন, অ্যালার্ম/রিমাইন্ডার সেট করা, এবং ঐচ্ছিক Play Billing ক্রয়) এবং আইন ও আপনার সেটিংস অনুযায়ী Android Advertising ID — যাতে Facebook ও Instagram-এ আমাদের বিজ্ঞাপনের ফলাফল মাপা এবং **Custom Audience ও Lookalike Audience** তৈরি করা যায়।  
+৩. **ঐচ্ছিক Google সাইন-ইন ও ক্লাউড ব্যাকআপ**, শুধু আপনি নিজে চালু করলে।
+
+**আমরা কখনো যা করি না:** অ্যাপের ভেতর কোনো থার্ড-পার্টি বিজ্ঞাপন দেখানো হয় না, ক্যামেরা ব্যবহার করা হয় না, অর্থের বিনিময়ে ব্যক্তিগত তথ্য বিক্রি করা হয় না, এবং **আপনার নামাজের স্ট্যাটাস, কাযার হিসাব, হায়েজ/নিফাস তথ্য বা ব্যক্তিগত দোয়া কখনোই Meta বা কোনো বিজ্ঞাপন পার্টনারের কাছে পাঠানো হয় না।**
 
 ### ২. ব্যাকআপ চালু না করলে যা ফোনেই থাকে
-- নামাজের লগ, কাযার খাতা, বিরতি, আদায়, পুরনো কাযার সংখ্যা ও মাসিক রিপোর্ট।
-- আপনার দোয়া ও চাওয়া (ফোনেও এনক্রিপ্ট করে রাখা)।
-- রিমাইন্ডার, অ্যালার্ম ও ঘুমের মোডের সেটিংস।
-- সঠিক লোকেশন। এটা শুধু ফোনে নামাজের সময় হিসাব করতে ব্যবহার হয়। চাইলে শহর বেছে নিতে পারেন।
 
-ফোন থেকে এগুলো মুছতে Android সেটিংস থেকে অ্যাপের ডেটা ক্লিয়ার করুন বা অ্যাপ আনইনস্টল করুন।
+- প্রতিদিনের নামাজের লগ, কাযার খাতা, বিরতি (হায়েজ/নিফাস বিরতিসহ), কাজা রোজার সংখ্যা, রমযান প্ল্যানারের অগ্রগতি ও মাসিক রিপোর্ট।
+- আপনার ব্যক্তিগত দোয়া ও চাওয়া (ফোনে এনক্রিপ্ট করে রাখা)।
+- রিমাইন্ডার, অ্যালার্ম, ঘুমের মোড ও নির্বাচিত শহরের সেটিংস (নামাজের সময় শহর অনুযায়ী ফোনেই হিসাব হয়; GPS লোকেশন পারমিশন নেওয়া হয় না)।
 
-### ৩. Google সাইন-ইন ও ক্লাউড ব্যাকআপ (ঐচ্ছিক)
+### ৩. ঐচ্ছিক Google সাইন-ইন, ইমেইল ও ক্লাউড ব্যাকআপ
 
-**কেন সাইন-ইন।** ব্যাকআপে নতুন ফোনে আপনার নামাজের হিসাব ফিরিয়ে আনা যায়। এর জন্য Google অ্যাকাউন্ট লাগে, যাতে শুধু আপনিই আপনার ব্যাকআপে ঢুকতে পারেন। সাইন-ইন আর কিছুই করে না: রিমাইন্ডার, কাযা বা অ্যাপের অন্য কিছুর জন্য এটা লাগে না।
+- Google সাইন-ইন সম্পূর্ণ ঐচ্ছিক; ব্যাকআপ ও নতুন ফোনে রিস্টোরের জন্যই এটি ব্যবহৃত হয়।
+- সাইন-ইন করলে Google/Firebase Authentication থেকে নাম, ইমেইল, প্রোফাইল ছবির লিংক, র‍্যান্ডম Firebase আইডি এবং নিরাপত্তার জন্য IP অ্যাড্রেস প্রসেস হয়।
+- **ঐচ্ছিক ইমেইল আপডেট:** আপনি স্পষ্টভাবে সম্মতি (opt-in) দিলেই কেবল অ্যাপের আপডেট বা ঘোষণা ইমেইলে পাঠানো হবে; যেকোনো সময় আনসাবস্ক্রাইব করা যাবে।
+- **ধর্মীয় তথ্য সংবেদনশীল:** ব্যাকআপে থাকা নামাজের হিসাব, কাযা ও এনক্রিপ্ট করা দোয়া শুধু আপনার ব্যাকআপ ও রিস্টোরের জন্য — বিজ্ঞাপন বা Meta-তে কখনোই ব্যবহার করা হয় না।
 
-**সাইন-ইনের তথ্য।** "Google দিয়ে প্রবেশ" চাপলে Google ও Firebase Authentication আমাদের আপনার Google অ্যাকাউন্টের **নাম, ইমেইল ও প্রোফাইল ছবির লিংক** দেয় এবং একটি **ইউজার আইডি** (র‍্যান্ডম Firebase আইডি) তৈরি করে। Firebase Authentication নিরাপত্তা ও অপব্যবহার ঠেকাতে আপনার **IP অ্যাড্রেসও** প্রসেস করে। এগুলো শুধু আপনাকে সাইন-ইন করাতে এবং ব্যাকআপ আপনার অ্যাকাউন্টের অধীনে রাখতে ব্যবহার করি। এগুলো দিয়ে আপনাকে ইমেইল পাঠাই না, বিজ্ঞাপনে ব্যবহার করি না, কারও সঙ্গে শেয়ারও করি না।
+### ৪. অ্যানালিটিক্স, বিজ্ঞাপন পরিমাপ ও রিটার্গেটিং (Firebase ও Meta SDK)
 
-**ব্যাকআপ চালু করা।** আপনি চালু না করা পর্যন্ত ব্যাকআপ বন্ধ থাকে। চালু থাকলে দিনে একবার (এবং "এখনই ব্যাকআপ" চাপলে) অ্যাপ আমাদের Firebase প্রজেক্টে (Google Cloud Firestore) আপলোড করে:
-১. **নামাজের হিসাব:** প্রতিদিন ও প্রতি ওয়াক্তের জন্য: তারিখ, কোন ওয়াক্ত, অবস্থা (সময়মতো, দেরিতে, কাযা, পড়া হয়নি ইত্যাদি), ফলাফল, এবং আপনি কখন সাড়া দিয়েছেন। কোনো মেসেজের লেখা বা নোট নয়।
-২. **কাযার খাতা:** কোন কাযা কবে আদায় করেছেন, আপনার করা সংশোধন, আর কোন কাযা-রিমাইন্ডারে সাড়া দিয়েছেন।
-৩. **পুরনো কাযা:** আপনার দেওয়া সংখ্যা (যেমন কত নামাজ বা রোজা বাকি), থাকলে।
-৪. **ইতিহাসের সীমা:** রেকর্ড কোন তারিখ থেকে শুরু এবং কোথায় অজানা ফাঁক আছে, যাতে ফিরিয়ে আনা ফোন অজানা দিনগুলোকে ভুল করে "পড়া হয়নি" না ধরে।
-৫. **দোয়া ও চাওয়া (শুধু ব্যাকআপ পাসফ্রেজ দিলে):** আপনার চাওয়া ও ওয়াক্তভিত্তিক ইচ্ছা, আপলোডের আগে **ফোনেই এনক্রিপ্ট করা** (নিচে দেখুন)।
+- **Google Analytics for Firebase:** অ্যাপের স্থিতিশীলতা, ব্যবহার ও মার্কেটিং ফলাফল বুঝতে সাধারণ ইভেন্ট, ডিভাইস তথ্য, IP-ভিত্তিক আনুমানিক দেশ/অঞ্চল ও অ্যাপ আইডি সংগ্রহ করে।
+- **Meta (Facebook) SDK:** Facebook ও Instagram-এ বিজ্ঞাপনের কার্যকারিতা মাপতে এবং **Custom Audience ও Lookalike Audience** তৈরি করতে শুধু অসংবেদনশীল ইভেন্ট (**ইন্সটল, অ্যাপ ওপেন, অনবোর্ডিং সম্পন্ন, অ্যালার্ম সেট করা, ও ঐচ্ছিক Play Billing ক্রয়**) এবং **Android Advertising ID (`AD_ID`)**, ডিভাইস তথ্য ও IP অ্যাড্রেস Meta-তে পাঠানো হতে পারে।
+- **সংবেদনশীল তথ্যের সুরক্ষা:** নামাজ পড়া বা ছুটে যাওয়ার তথ্য, কাযা, হায়েজ/নিফাস বা ব্যক্তিগত দোয়া কখনোই Meta-তে পাঠানো হয় না।
+- **সম্মতি ও বন্ধ করার উপায়:**
+  - অ্যাপের **সেটিংস → প্রাইভেসি / অ্যাড মেজারমেন্ট** সুইচ থেকে যেকোনো সময় Meta/অ্যাড ইভেন্ট শেয়ারিং বন্ধ করতে পারবেন।
+  - **UK ও EEA (ইউরোপ) ইউজারদের ক্ষেত্রে** আপনার স্পষ্ট সম্মতি দেওয়ার পরই বিজ্ঞাপন পরিমাপ চালু হবে এবং যেকোনো সময় সম্মতি প্রত্যাহার করা যাবে।
+  - ফোনের **Android Settings → Google → Ads → Delete advertising ID** থেকে Advertising ID মুছে ফেলা বা রিসেট করা যাবে।
 
-**নামাজের হিসাব সংবেদনশীল।** নামাজের অভ্যাসে ধর্মীয় চর্চা প্রকাশ পেতে পারে। তাই ১ থেকে ৩ নম্বরকে আমরা সংবেদনশীল হিসেবে দেখি: আপনি ব্যাকআপ চালু করলেই কেবল আপলোড হয়, শুধু আপনার ব্যাকআপ ও রিস্টোরের কাজে ব্যবহার হয়, বিজ্ঞাপন বা অ্যানালিটিক্সে কখনো নয়, বিক্রি হয় না, কারও সঙ্গে শেয়ারও হয় না।
+### ৫. ইন-অ্যাপ ক্রয় ও ডোনেশন
 
-**আমরা কী পড়তে পারি আর কী পারি না, স্পষ্ট করে বলছি।**
-- **দোয়া ও চাওয়া (৫ নম্বর)** আপনার ফোনেই আপনার পাসফ্রেজ থেকে বানানো চাবি দিয়ে তালা দেওয়া হয় (AES-256-GCM, চাবি PBKDF2-SHA256 থেকে)। পাসফ্রেজ ও চাবি কখনো ফোনের বাইরে যায় না। আমরা, Google, বা সার্ভারে ঢুকে পড়া কেউ শুধু এলোমেলো তথ্য দেখে; দোয়া পড়তে পারে না। **পাসফ্রেজ ভুলে গেলে এগুলো কেউই ফেরাতে পারবে না।** দুর্বল পাসফ্রেজ অনুমান করা সহজ, তাই লম্বা পাসফ্রেজ বেছে নিন।
-- **নামাজের হিসাব, কাযার খাতা, পুরনো কাযার সংখ্যা ও ইতিহাসের সীমা (১ থেকে ৪ নম্বর)** আপনার পাসফ্রেজ দিয়ে এনক্রিপ্ট **করা হয় না**। পাঠানোর সময় (HTTPS) এবং সার্ভারে রাখার সময় Google এগুলো সুরক্ষিত রাখে, আর আমাদের নিরাপত্তা-নিয়মে শুধু আপনার সাইন-ইন করা অ্যাকাউন্টই এগুলো পড়তে বা বদলাতে পারে। ডেভেলপার হিসেবে Firebase প্রজেক্টে আমার অ্যাডমিন অ্যাক্সেস আছে, তাই প্রযুক্তিগতভাবে আমি এগুলো খুলতে পারি; আমি দেখি না, এবং আপনার ব্যাকআপ ছাড়া অন্য কাজে ব্যবহার করব না।
+রমযান ১–৩০ প্ল্যানারের মতো ঐচ্ছিক এককালীন ফিচার আনলক ও ঐচ্ছিক ডোনেশন সম্পূর্ণভাবে **Google Play Billing**-এর মাধ্যমে সম্পন্ন হয়। আপনার কার্ড বা ব্যাংক তথ্য আমরা কখনো দেখি না।
 
-**ফিরিয়ে আনা।** নতুন ফোনে একই Google অ্যাকাউন্টে সাইন-ইন করে "আগের ব্যাকআপ ফিরিয়ে আনুন" চাপুন। রিস্টোর শুধু যা নেই তা যোগ করে; ফোনের নতুন তথ্য কখনো মুছে দেয় না।
+### ৬. তথ্য শেয়ারিং
 
-### ৪. অ্যাপ ব্যবহারে আরও যা সংগ্রহ হয়
+আমরা কেবল নিম্নলিখিত সার্ভিস প্রোভাইডারদের সাথে নির্ধারিত উদ্দেশ্যে তথ্য প্রসেস করি:
+- **Google (Firebase Authentication, Firestore, Analytics, Google Play Billing)**
+- **Meta Platforms (Meta SDK — শুধু অসংবেদনশীল অ্যাড ইভেন্ট ও Custom/Lookalike Audience-এর জন্য)**
+- আইনগত বাধ্যবাধকতা থাকলে।
 
-**ব্যবহারের পরিসংখ্যান (Google Analytics for Firebase)।** অ্যাপ কীভাবে ব্যবহার হচ্ছে বোঝা এবং সমস্যা ঠিক করার জন্য Google Analytics for Firebase ব্যবহার করি। এটি সংগ্রহ করে:
-- **অ্যাপ ইভেন্ট:** অ্যাপ খোলা, রিমাইন্ডার দেখানো, রিমাইন্ডারে সাড়া (ওয়াক্তের নাম ও কী করা হলো), নামাজ লগ (ওয়াক্তের নাম ও অবস্থা), অনবোর্ডিং শেষ, মাসিক রিপোর্ট দেখা, স্ক্রিন দেখা ও সেশন। এতে শুধু ওয়াক্তের নামের মতো নির্দিষ্ট মান থাকে। আপনার নাম, দোয়া বা নোট কখনো থাকে না।
-- **অ্যাপ ও ডিভাইসের তথ্য:** অ্যাপের ভার্সন, ডিভাইস মডেল, Android ভার্সন, ভাষা।
-- **আনুমানিক লোকেশন:** দেশ বা অঞ্চল। Google আপনার IP অ্যাড্রেস থেকে এটা অনুমান করে। আপনার জিপিএস অবস্থান নয়।
-- **আইডি:** একটি র‍্যান্ডম অ্যাপ-ইনস্ট্যান্স আইডি ও Firebase ইনস্টলেশন আইডি।
-- **ক্রয়ের ইভেন্ট:** ডোনেশন দিলে Analytics পণ্যের নাম ও দামসহ ইভেন্টটি রাখতে পারে।
+আমরা অর্থের বিনিময়ে ব্যক্তিগত তথ্য বিক্রি করি না এবং ধর্মীয় বা ব্যাকআপ ডেটা কোনো বিজ্ঞাপনদাতার সাথে শেয়ার করি না।
 
-Analytics বন্ধ করার কোনো সুইচ অ্যাপে নেই। এই পরিসংখ্যান আপনার নাম বা ইমেইলের সঙ্গে যুক্ত নয়। আমরা আপনার Android **বিজ্ঞাপন আইডি** চাই না, ব্যবহারও করি না।
+### ৭. তথ্য সংরক্ষণের সময়সীমা
 
-**রিমাইন্ডার মেসেজ ডাউনলোড।** অ্যাপ আমাদের Firebase প্রজেক্ট থেকে রিমাইন্ডারের পাবলিক মেসেজ তালিকা ও ভয়েস অডিও নামাতে পারে। যেকোনো ডাউনলোডের মতোই এতে আমাদের হোস্ট Google আপনার IP অ্যাড্রেস ও অনুরোধটি দেখতে পায়। কোনো ব্যক্তিগত তথ্য আপলোড হয় না।
+- **ফোনের ডেটা:** অ্যাপ ডেটা ক্লিয়ার বা আনইনস্টল করা পর্যন্ত।
+- **Google সাইন-ইন ও ব্যাকআপ:** আপনি ব্যাকআপ বা অ্যাকাউন্ট মুছে না দেওয়া পর্যন্ত।
+- **Firebase Analytics:** সর্বোচ্চ ১৪ মাস।
+- **Meta SDK ইভেন্ট:** Meta-র নীতিমালা অনুযায়ী (সাধারণত Custom Audience-এর জন্য ১৮০ দিন)।
 
-**লোকেশন।** ফোরগ্রাউন্ডে (আনুমানিক বা সঠিক) লোকেশন শুধু নামাজের সময় হিসাব করতে পড়া হয় এবং ফোনেই থাকে। ব্যাকগ্রাউন্ড লোকেশন ব্যবহার করি না।
+### ৮. আপনার অধিকার (UK, ইউরোপ, USA ও বিশ্বব্যাপী) এবং ডেটা মুছে ফেলা
 
-**ডোনেশন।** ডোনেশন Google Play Billing-এর মাধ্যমে একবারের ঐচ্ছিক পেমেন্ট। পেমেন্ট Google সামলায়; আপনার কার্ড বা ব্যাংকের তথ্য আমরা দেখি না। ডোনেশনে কিছু আনলক হয় না। ক্রয়ের রেকর্ড Google-এর কাছে থাকে।
+- অ্যাকাউন্ট ছাড়াই অ্যাপ ব্যবহার করতে পারবেন।
+- অ্যাপের **আরও → আমার অ্যাকাউন্ট মুছুন** থেকে অথবা `hello@mahmudulhossain.com`-এ **"Delete my Salah Upgrader account"** লিখে ইমেইল করে ৩০ দিনের মধ্যে অ্যাকাউন্ট ও ব্যাকআপ মুছে ফেলতে পারবেন (বিস্তারিত: https://www.mahmudulhossain.com/salah-upgrader/delete-account)।
+- **UK/EEA ইউজার (UK GDPR / GDPR):** ডেটা দেখা, সংশোধন, মুছে ফেলা, সম্মতি প্রত্যাহার এবং স্থানীয় ডেটা সুরক্ষা কর্তৃপক্ষের (যেমন UK ICO) কাছে অভিযোগ করার অধিকার রয়েছে।
+- **USA ইউজার (California CCPA/CPRA ও অন্যান্য অঙ্গরাজ্যের আইন):** টার্গেটেড অ্যাডভার্টাইজিং বা Custom/Lookalike Audience-এর জন্য ডেটা শেয়ারিং থেকে যেকোনো সময় **opt-out** করার অধিকার রয়েছে (অ্যাপ সেটিংস, Android Ads সেটিংস বা ইমেইলের মাধ্যমে)।
 
-### ৫. শেয়ার
-- **Google (Firebase Authentication, Cloud Firestore, Analytics, Google Play)** আমাদের সেবাদাতা। তারা নিজেদের শর্তে আমাদের হয়ে তথ্য প্রসেস করে: https://firebase.google.com/support/privacy ও https://policies.google.com/privacy।
-- আইন বাধ্য করলে তথ্য দিতে পারি।
-- আমরা ব্যক্তিগত তথ্য বিক্রি করি না এবং বিজ্ঞাপনদাতা বা ডেটা ব্রোকারের সঙ্গে শেয়ার করি না। আপনার ব্যাকআপ আপনি ছাড়া কেউ দেখতে পায় না (ধারা ৩-এ বলা অবস্থায় শুধু আমি ছাড়া)।
+### ৯. নিরাপত্তা, শিশুদের সুরক্ষা ও পরিবর্তন
 
-Google অন্য দেশের সার্ভারেও তথ্য প্রসেস করতে পারে।
+সব যোগাযোগ HTTPS/TLS দিয়ে সুরক্ষিত, এবং ব্যাকআপে দোয়া আপনার পাসফ্রেজ দিয়ে এনক্রিপ্ট থাকে। অ্যাপটি ১৩ বছর বা তার বেশি বয়সীদের জন্য (UK/EEA-তে প্রযোজ্য ক্ষেত্রে ১৬+)। নীতিমালায় বড় কোনো পরিবর্তন হলে অ্যাপের ভেতর জানানো হবে।
 
-### ৬. কতদিন রাখি
-| তথ্য | কতদিন |
-|---|---|
-| আপনার ফোনের তথ্য | অ্যাপের ডেটা ক্লিয়ার বা আনইনস্টল না করা পর্যন্ত |
-| Google সাইন-ইনের রেকর্ড (নাম, ইমেইল, ছবির লিংক, ইউজার আইডি) | আপনি অ্যাকাউন্ট না মোছা পর্যন্ত (ধারা ৭) |
-| ব্যাকআপ (নামাজের হিসাব, খাতা, পুরনো কাযা, ইতিহাসের সীমা, এনক্রিপ্ট করা দোয়া ও চাওয়া) | আপনি ব্যাকআপ বা অ্যাকাউন্ট না মোছা পর্যন্ত। অ্যাপ ব্যবহার বন্ধ করলে নিজে থেকে মুছি না। |
-| Analytics ইভেন্ট | ১৪ মাস, তারপর Google নিজে থেকে মুছে দেয় |
-| ক্রয়ের রেকর্ড | Google Play-তে, Google-এর নিয়মে |
-| মোছার পর Google-এর নিজস্ব ব্যাকআপের কপি | ওভাররাইট না হওয়া পর্যন্ত সীমিত সময় |
+### ১০. যোগাযোগ
 
-### ৭. আপনার পছন্দ ও তথ্য মোছা
-- **সাইন-ইন না করলে** সবকিছু ফোনেই থাকে।
-- **শুধু ব্যাকআপ মোছা:** ব্যাকআপ ও রিস্টোর → "ব্যাকআপ বন্ধ করে সার্ভার থেকে মুছুন"। এতে সার্ভার থেকে ব্যাকআপের সব ডকুমেন্ট এবং ফোন থেকে ব্যাকআপের চাবি মুছে যায়। অ্যাকাউন্ট না মোছা পর্যন্ত আপনার Google সাইন-ইনের রেকর্ড থাকে।
-- **অ্যাকাউন্ট মোছা:** আরও → "আমার অ্যাকাউন্ট মুছুন"। Google দিয়ে নিশ্চিত করলে আপনার ব্যাকআপ ও সাইন-ইনের রেকর্ড মুছে ফেলি। ফোনে থাকা নামাজের হিসাব, কাযা, দোয়া ও চাওয়া থেকে যায়।
-- **অ্যাপ ছাড়া:** আপনার Google অ্যাকাউন্টের ইমেইল থেকে hello@mahmudulhossain.com-এ "Delete my Salah Upgrader account" বিষয়ে ইমেইল করুন। ৩০ দিনের মধ্যে মুছব। বিস্তারিত: https://www.mahmudulhossain.com/salah-upgrader/delete-account।
-- Analytics পরিসংখ্যান আপনার নামের সঙ্গে যুক্ত নয় এবং নিজে থেকে মেয়াদ শেষে মুছে যায় (ধারা ৬)।
-- প্রশ্ন, বা আমাদের কাছে থাকা কিছু জানতে, সংশোধন করাতে বা মুছতে চাইলে: hello@mahmudulhossain.com।
-
-### ৮. নিরাপত্তা
-সংযোগ HTTPS-এ হয়। ফোনে দোয়া ও চাওয়া এনক্রিপ্ট করা থাকে, আর ব্যাকআপে সেগুলো আপনার পাসফ্রেজ দিয়ে এনক্রিপ্ট থাকে। আমাদের নিরাপত্তা-নিয়মে ব্যাকআপে শুধু আপনার সাইন-ইন করা অ্যাকাউন্ট ঢুকতে পারে। কোনো ব্যবস্থাই শতভাগ নিরাপদ নয়।
-
-### ৯. শিশু
-অ্যাপটি ১৩ বছর বা তার বেশি বয়সীদের জন্য; ১৩ বছরের কম বয়সী শিশুদের উদ্দেশ্যে নয়।
-
-### ১০. ভবিষ্যতে সম্ভাব্য পরিবার ফিচার
-ভবিষ্যতে আমরা একটি ঐচ্ছিক পরিবার ফিচার যোগ করতে পারি, যাতে সম্মত ব্যক্তিরা একে অপরের নামাজের অবস্থা দেখতে পায়। এটা **এই ভার্সনে নেই** এবং এখন এ বিষয়ে কিছুই সংগ্রহ হয় না। নামাজের অভ্যাসে ধর্মীয় চর্চা প্রকাশ পেতে পারে, তাই যোগ করলে ওই তথ্যকে আমরা **সংবেদনশীল** হিসেবে দেখব: এটা শুধু আপনার যোগ দেওয়া পরিবারের সঙ্গে ভাগ হবে, শুধু সেই কাজেই ব্যবহার হবে, বিজ্ঞাপনে কখনো নয়, বিক্রিও নয়। শুরুর আগে এই নীতি হালনাগাদ করব এবং অ্যাপে জানাব।
-
-### ১১. পরিবর্তন
-পরিবর্তন এখানে প্রকাশ করব ও তারিখ বদলাব। আমরা কী সংগ্রহ করি তাতে বদল এলে অ্যাপে জানানো হবে।
-
-### ১২. যোগাযোগ
-মাহমুদুল হোসাইন — hello@mahmudulhossain.com — https://www.mahmudulhossain.com
+**মাহমুদুল হোসাইন**  
+ইমেইল: hello@mahmudulhossain.com  
+ওয়েবসাইট: https://www.mahmudulhossain.com

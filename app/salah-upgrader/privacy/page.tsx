@@ -10,7 +10,7 @@ import { siteConfig } from "@/data/site";
 import { compileLegalMdx } from "@/lib/legal-mdx";
 
 const pageUrl = `${siteConfig.url}/salah-upgrader/privacy`;
-const lastUpdated = "November 29, 2026";
+const lastUpdated = "December 20, 2026";
 
 export const metadata: Metadata = {
   title: "Salah Upgrader Privacy Policy",
